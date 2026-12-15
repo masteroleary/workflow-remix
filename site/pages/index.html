@@ -3,6 +3,40 @@ title: WorkflowRemix: browse, curate and remix your AI-generated media
 description: A private desktop app for the images, video and audio you make with ComfyUI. Open any file, see the workflow inside it, and run it again with a new prompt, seed or model.
 layout: wide
 -->
+<section class="band news" id="bots">
+<div class="band-in">
+<p class="eyebrow">New in version 1.0.144</p>
+<h2>MCP for Bots added!</h2>
+<p class="intro">Connect a hosted bot such as Grok, Claude or ChatGPT to the app on your computer, and ask in your own words. It builds the project, has your ComfyUI draw the pictures and render the clips, and follows the jobs until they finish. Each bot may do only what you tick.</p>
+<div class="news-split">
+<div class="demo chat" role="group" aria-label="A chat with a bot">
+<p class="demo-head">{{icon:robot-outline}}<span>Chat with your bot</span><span>MCP</span></p>
+<div class="chat-msg me"><span class="chat-who">You</span><p class="bubble">generate a project with images and a gta6 fan art style plot</p></div>
+<div class="chat-msg bot"><span class="chat-who">{{icon:robot-outline}}Bot</span><p class="bubble">Here is the first result. Let me know if anything doesn’t look right.</p></div>
+<p class="demo-foot">Grok, connected through Settings → Connect an AI client → Cloud connectors.</p>
+</div>
+<figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><video src="/assets/mcp-bot-project.mp4" poster="/assets/mcp-bot-project.jpg" width="1344" height="768" controls playsinline preload="none"></video><figcaption>The bot’s first try, as it rendered it: about a minute on MiniMax H3, with its own sound.</figcaption></figure>
+</div>
+<p><a class="btn" href="/docs/getting-started#ai-client">{{icon:robot-outline}}Connect a bot</a></p>
+</div>
+</section>
+
+<section class="band" id="watch">
+<div class="band-in">
+<h2>See it work</h2>
+<p class="intro">Real sessions in the app, recorded as they happened, every picture and video made on the spot. These six are the ones on the app's own Home page.</p>
+<ul class="vids">
+<li><video src="/assets/tutorial-keywords.mp4" poster="/assets/tutorial-keywords.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">2:22</span><h3>Make variations with keywords</h3><p>One prompt, many pictures: every combination of the answers you tick.</p><a href="/tutorials/keywords">The steps →</a></div></li>
+<li><video src="/assets/tutorial-compare-models.mp4" poster="/assets/tutorial-compare-models.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:24</span><h3>Compare models side by side</h3><p>One prompt on two models at once, on the same seeds.</p><a href="/tutorials/compare-models">The steps →</a></div></li>
+<li><video src="/assets/tutorial-picture-to-video.mp4" poster="/assets/tutorial-picture-to-video.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">2:04</span><h3>Turn a picture into a video, then cut it</h3><p>A still becomes a clip with its own sound, then the viewer trims, splits and joins it.</p><a href="/tutorials/picture-to-video">The steps →</a></div></li>
+<li><video src="/assets/tutorial-ai-project.mp4" poster="/assets/tutorial-ai-project.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:59</span><h3>Build a video project from one sentence</h3><p>Describe a short film and the AI agent writes the characters, clips and shots.</p><a href="/tutorials/ai-project">The steps →</a></div></li>
+<li><video src="/assets/tutorial-images.mp4" poster="/assets/tutorial-images.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:54</span><h3>Give every frame and shot its picture</h3><p>A project's pictures in the order its video meets them, five ways to make each.</p><a href="/tutorials/images">The steps →</a></div></li>
+<li><video src="/assets/tutorial-character-swap.mp4" poster="/assets/tutorial-character-swap.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:42</span><h3>Swap a character into a video</h3><p>Someone from one picture put into another video, its scene, camera and sound kept.</p><a href="/tutorials/character-swap">The steps →</a></div></li>
+</ul>
+<p><a class="btn" href="/tutorials">{{icon:play-circle-outline}}All ten tutorials</a></p>
+</div>
+</section>
+
 <section class="hero">
 <div class="hero-in">
 <div>
@@ -38,22 +72,6 @@ layout: wide
 <p class="demo-out o-space"><span class="k1">stylized 3D animated film still, soft rounded shapes, gently exaggerated cartoon proportions, smooth clean shading</span>, <span class="k2">a small friendly robot with a rounded white body, big glowing blue eyes and two stubby antennae</span>, <span class="k3">eyes wide and bright with excitement, beaming with delight</span>, <span class="k4">riding in the cockpit of a small spacecraft that looks like a classic rocket ship, both hands on the controls</span>, <span class="k5">stars streaking past the round cockpit window, a ringed planet glowing ahead</span>, <span class="k6">warm glow from the control panel, colorful indicator lights</span></p>
 <p class="demo-foot">One prompt, four collections, nothing retyped. These are four of the six collections a new install comes with; another turns the same prompt into a logo. <a href="/tutorials/collections">Watch it</a>.</p>
 </div>
-</div>
-</section>
-
-<section class="band" id="watch">
-<div class="band-in">
-<h2>See it work</h2>
-<p class="intro">Real sessions in the app, recorded as they happened, every picture and video made on the spot. These six are the ones on the app's own Home page.</p>
-<ul class="vids">
-<li><video src="/assets/tutorial-keywords.mp4" poster="/assets/tutorial-keywords.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">2:22</span><h3>Make variations with keywords</h3><p>One prompt, many pictures: every combination of the answers you tick.</p><a href="/tutorials/keywords">The steps →</a></div></li>
-<li><video src="/assets/tutorial-compare-models.mp4" poster="/assets/tutorial-compare-models.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:24</span><h3>Compare models side by side</h3><p>One prompt on two models at once, on the same seeds.</p><a href="/tutorials/compare-models">The steps →</a></div></li>
-<li><video src="/assets/tutorial-picture-to-video.mp4" poster="/assets/tutorial-picture-to-video.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">2:04</span><h3>Turn a picture into a video, then cut it</h3><p>A still becomes a clip with its own sound, then the viewer trims, splits and joins it.</p><a href="/tutorials/picture-to-video">The steps →</a></div></li>
-<li><video src="/assets/tutorial-ai-project.mp4" poster="/assets/tutorial-ai-project.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:59</span><h3>Build a video project from one sentence</h3><p>Describe a short film and the AI agent writes the characters, clips and shots.</p><a href="/tutorials/ai-project">The steps →</a></div></li>
-<li><video src="/assets/tutorial-images.mp4" poster="/assets/tutorial-images.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:54</span><h3>Give every frame and shot its picture</h3><p>A project's pictures in the order its video meets them, five ways to make each.</p><a href="/tutorials/images">The steps →</a></div></li>
-<li><video src="/assets/tutorial-character-swap.mp4" poster="/assets/tutorial-character-swap.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:42</span><h3>Swap a character into a video</h3><p>Someone from one picture put into another video, its scene, camera and sound kept.</p><a href="/tutorials/character-swap">The steps →</a></div></li>
-</ul>
-<p><a class="btn" href="/tutorials">{{icon:play-circle-outline}}All ten tutorials</a></p>
 </div>
 </section>
 
