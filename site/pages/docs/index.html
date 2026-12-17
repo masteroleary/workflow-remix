@@ -1,6 +1,6 @@
 <!--
 title: Documentation
-description: How to install WorkflowRemix, connect it to ComfyUI, browse and remix your media, make videos in Studios, and keep it all private.
+description: How to install WorkflowRemix, connect it to ComfyUI, browse and remix your media, make videos in Studio, and keep it all private.
 section: docs
 order: 0
 nav: Overview
@@ -14,16 +14,16 @@ nav: Overview
 <li><a href="/docs/remix">{{icon:shuffle-variant}}<b>Remix</b><span>The workflow form: prompt, seed, models, LoRAs, size, and what a run queues.</span></a></li>
 <li><a href="/docs/prompts">{{icon:text-box-multiple-outline}}<b>Keywords and collections</b><span>One prompt, every variation: keywords, answers, negatives and collections.</span></a></li>
 <li><a href="/docs/workflows">{{icon:graph-outline}}<b>Workflows and models</b><span>The workflows that come with the app, the requirements check, downloads and your own notes.</span></a></li>
-<li><a href="/docs/studio">{{icon:movie-open-outline}}<b>Studios</b><span>Short videos from characters, clips and shots, with MiniMax H3 or LTX-2.5 and an AI agent.</span></a></li>
+<li><a href="/docs/studio">{{icon:movie-open-outline}}<b>Studio</b><span>Short videos from characters, clips and shots, with MiniMax H3 or LTX-2.5 and an AI agent.</span></a></li>
 <li><a href="/docs/privacy">{{icon:shield-lock-outline}}<b>Privacy and security</b><span>What leaves the computer, the password, secure wipe, safe mode and the built-in safeguard.</span></a></li>
-<li><a href="/docs/remote-access">{{icon:cellphone-link}}<b>From your phone</b><span>The app on your phone over your own Tailscale network, and the phone app on its way.</span></a></li>
+<li><a href="/docs/remote-access">{{icon:cellphone-link}}<b>From your phone</b><span>The app on your phone over your own Tailscale network, and the companion app for iPhone and iPad.</span></a></li>
 <li><a href="/docs/troubleshooting">{{icon:lifebuoy}}<b>Troubleshooting</b><span>What goes wrong most often, reporting a problem, and support's answer.</span></a></li>
 </ul>
 
 <h2 id="how-it-works">How it works</h2>
 <figure class="sysmap">
 <div class="sysmap-scroll">
-<svg viewBox="0 0 720 470" role="img" aria-label="Diagram. On your computer, the WorkflowRemix window talks to the WorkflowRemix server, which reads and writes your data folder, sends runs to ComfyUI and asks the optional Ollama agent. Tailscale publishes the app to your phone over your own tailnet. The only lines to the internet are the update check to GitHub Releases, model downloads you start, and problem reports you send.">
+<svg viewBox="0 0 720 470" role="img" aria-label="Diagram. On your computer, the WorkflowRemix window talks to the WorkflowRemix server, which reads and writes your data folder, sends runs to ComfyUI and asks the optional AI agent on Ollama or a llama.cpp server. Tailscale publishes the app to your phone, in its browser or the iPhone app, over your own tailnet. The only lines to the internet are the update check to GitHub Releases, model downloads you start, and the WorkflowRemix hub: problem reports you send, and cloud connectors for the bots you allow.">
 <defs>
 <marker id="sm-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sm-mk" d="M0 0L10 5L0 10z"/></marker>
 <marker id="sm-ar-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="sm-mk-t" d="M0 0L10 5L0 10z"/></marker>
@@ -52,22 +52,22 @@ nav: Overview
 <line class="sm-w net" x1="230" y1="310" x2="358" y2="382" marker-end="url(#sm-ar-n)"/>
 <text class="sm-wl net halo" x="294" y="334" text-anchor="middle">downloads you start</text>
 <line class="sm-w net" x1="380" y1="310" x2="583" y2="382" marker-start="url(#sm-ar-n)" marker-end="url(#sm-ar-n)"/>
-<text class="sm-wl net halo" x="482" y="334" text-anchor="middle">reports you send</text>
+<text class="sm-wl net halo" x="482" y="334" text-anchor="middle">reports · bots you allow</text>
 
 <a class="sm-box" href="#pieces"><rect x="30" y="46" width="182" height="58" rx="8"/><text class="t" x="44" y="70">WorkflowRemix window</text><text class="s" x="44" y="89">the desktop app</text></a>
 <a class="sm-box" href="#pieces"><rect x="30" y="140" width="182" height="68" rx="8"/><text class="t" x="44" y="164">WorkflowRemix server</text><text class="s" x="44" y="183">library · forms · jobs</text><text class="s" x="44" y="199">built-in safeguard</text></a>
 <a class="sm-box" href="#pieces"><rect x="30" y="236" width="182" height="58" rx="8"/><text class="t" x="44" y="260">Your data folder</text><text class="s" x="44" y="279">settings · prompts · media</text></a>
 <a class="sm-box" href="/docs/remote-access"><rect x="250" y="46" width="182" height="58" rx="8"/><text class="t" x="264" y="70">Tailscale</text><text class="s" x="264" y="89">optional · your devices</text></a>
 <a class="sm-box" href="#pieces"><rect x="250" y="140" width="182" height="68" rx="8"/><text class="t" x="264" y="164">Your ComfyUI</text><text class="s" x="264" y="183">runs the models</text><text class="s" x="264" y="199">on your graphics card</text></a>
-<a class="sm-box" href="#pieces"><rect x="250" y="236" width="182" height="58" rx="8"/><text class="t" x="264" y="260">Ollama</text><text class="s" x="264" y="279">optional · AI agent</text></a>
+<a class="sm-box" href="#pieces"><rect x="250" y="236" width="182" height="58" rx="8"/><text class="t" x="264" y="260">Ollama or llama.cpp</text><text class="s" x="264" y="279">optional · AI agent</text></a>
 
 <a class="sm-box" href="/docs/remote-access"><rect x="516" y="46" width="178" height="58" rx="8"/><text class="t" x="530" y="70">Phone browser</text><text class="s" x="530" y="89">+ the Tailscale app</text></a>
-<text class="sm-wl" x="516" y="132">The phone app is coming,</text>
+<text class="sm-wl" x="516" y="132">Or the iPhone app,</text>
 <text class="sm-wl" x="516" y="146">with Tailscale built in.</text>
 
 <a class="sm-box" href="/docs/getting-started#updates"><rect x="30" y="384" width="210" height="58" rx="8"/><text class="t" x="44" y="408">GitHub Releases</text><text class="s" x="44" y="427">new versions</text></a>
 <a class="sm-box" href="/docs/workflows#download"><rect x="255" y="384" width="210" height="58" rx="8"/><text class="t" x="269" y="408">Model sites</text><text class="s" x="269" y="427">Civitai · Hugging Face</text></a>
-<a class="sm-box" href="/docs/troubleshooting#report"><rect x="480" y="384" width="210" height="58" rx="8"/><text class="t" x="494" y="408">WorkflowRemix support</text><text class="s" x="494" y="427">only when you choose</text></a>
+<a class="sm-box" href="/docs/privacy#leaves"><rect x="480" y="384" width="210" height="58" rx="8"/><text class="t" x="494" y="408">WorkflowRemix hub</text><text class="s" x="494" y="427">only when you choose</text></a>
 </svg>
 </div>
 <figcaption>Everything inside <em>your computer</em> stays there. Select a box to read about it.</figcaption>
@@ -80,9 +80,9 @@ nav: Overview
 <tbody>
 <tr><td>The window</td><td>What you see and click. Every image, script and font comes from the app itself; a link to anywhere else opens in your system browser.</td></tr>
 <tr><td>The server</td><td>Searches your library, turns workflows into forms, reads every run with the <a href="/docs/privacy#safeguard">built-in safeguard</a> and sends it to ComfyUI. It answers only its own window, and keeps running in the tray when the window is closed, so your phone can still reach it.</td></tr>
-<tr><td>Your data folder</td><td>Settings, workflows, prompts, rules, Studios' projects and, unless you put it elsewhere, your media. You choose where it lives on the first launch.</td></tr>
+<tr><td>Your data folder</td><td>Settings, workflows, prompts, rules, Studio's projects and, unless you put it elsewhere, your media. You choose where it lives on the first launch.</td></tr>
 <tr><td>ComfyUI</td><td>Loads the models and renders the images, video and audio, on your graphics card. Yours, installed separately; a Docker install works as well as a native one.</td></tr>
-<tr><td>Ollama, if you set it up</td><td>The <a href="/docs/studio#agent">AI agent</a>: a language model on your own computer that writes prompts and builds projects by calling the app's own tools.</td></tr>
+<tr><td>Ollama or a llama.cpp server, if you set one up</td><td>The <a href="/docs/studio#agent">AI agent</a>: a language model on your own computer that writes prompts and builds projects by calling the app's own tools.</td></tr>
 <tr><td>Tailscale, if you switch it on</td><td>Lets your phone reach the app over your own private network: <a href="/docs/remote-access">From your phone</a>.</td></tr>
 </tbody>
 </table></div>

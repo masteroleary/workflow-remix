@@ -20,7 +20,7 @@ order: 9
 <h2 id="comfyui">ComfyUI</h2>
 <h3>Runs do not start</h3>
 <p>ComfyUI is not answering at the address in <strong>Settings → Config</strong>. Start it, or correct the address. Where the app can find ComfyUI's launcher it offers to start it for you. The <strong>ComfyUI</strong> tag at the top of Settings turns red while it is not answering.</p>
-<h3>A Studios picture or video "did not finish"</h3>
+<h3>A Studio picture or video "did not finish"</h3>
 <p>The job behind it ended without an output. Open <strong>Jobs</strong> and read that job's log: most often ComfyUI was not running, or was restarted while the job was queued. Start ComfyUI and press <strong>Regenerate</strong> or <strong>Run</strong> again.</p>
 <h3>A job fails as soon as it is queued</h3>
 <p>Read the job's log. ComfyUI's own reason is in it, and it is nearly always a model, LoRA or custom node the workflow names that your install does not have. A model pill shown in <strong>amber</strong> is the app telling you the same thing before you run.</p>
@@ -33,7 +33,7 @@ order: 9
 
 <h2 id="runs">Runs</h2>
 <h3>A run was refused</h3>
-<p>The <a href="/docs/privacy#safeguard">built-in safeguard</a> read the run as describing a minor sexually, and the message names the words. If the prompt was about an adult, say so plainly and remove the word that reads otherwise. A model or LoRA file name can be the cause as well as the prompt.</p>
+<p>The <a href="/docs/privacy#safeguard">built-in safeguard</a> read the run as describing a minor sexually, and the message names the words and where it found them (a word from your own safe-mode list is named only on the computer). If the prompt was about an adult, say so plainly and remove the word that reads otherwise. A model or LoRA file name can be the cause as well as the prompt.</p>
 <h3>One click queued far more jobs than I meant</h3>
 <p>Several answers ticked for a keyword multiply the run, and so do several models. The summary line of the Prompt Replacements panel states the total before you press Run; untick prompts in its preview to bring it down. <strong>Cancel</strong> on a job stops it in ComfyUI's queue.</p>
 <h3>The seed box is empty</h3>
@@ -65,7 +65,7 @@ order: 9
 <h3>The address does not answer</h3>
 <ul>
 <li>The desktop app has to be open on the computer.</li>
-<li>The phone has to be on your tailnet: the Tailscale app connected and signed in with your account.</li>
+<li>The phone has to be on your tailnet: the Tailscale app connected and signed in with your account, or, in the iPhone app, its own Tailscale sign-in with that account.</li>
 <li>The computer's Tailscale key may have expired. The Remote access page warns for a month beforehand.</li>
 </ul>
 <h3>The phone is turned away before the password</h3>

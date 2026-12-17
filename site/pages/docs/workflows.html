@@ -24,7 +24,7 @@ nav: Workflows and models
 <ul>
 <li><strong>Download</strong> fetches a model straight into the right folder, from Hugging Face or Civitai only, checked by its size and fingerprint. A gated model needs your free Hugging Face token, and Civitai your API key, both kept in Settings and sent nowhere else.</li>
 <li><strong>Find manually</strong> takes a file you already have under another name: it becomes a <strong>substitute</strong>, used for that model in every workflow from then on (Settings → Model substitutes).</li>
-<li><strong>Your models and LoRAs</strong> (Settings) is where you describe your own files: what each is for, its tags, its recommended strength and settings, notes for the AI. Studios and the AI agent choose and set LoRAs by them.</li>
+<li><strong>Your models and LoRAs</strong> (Settings) is where you describe your own files: what each is for, its tags, its recommended strength and settings, notes for the AI. Studio and the AI agent choose and set LoRAs by them.</li>
 <li><strong>Recommended models</strong>, under Settings → NSFW and only if you switch it on, lists models we recommend for adult work, with their notes and tags, and copies a request to fetch the ones you tick.</li>
 </ul>
 
@@ -39,13 +39,13 @@ nav: Workflows and models
 <tr><td>Krea Character Frame</td><td>A character restaged in a new scene, pose and outfit, at video frame size.</td></tr>
 <tr><td>Krea Continue Frame</td><td>The next picture of a storyboard, drawn from the one before.</td></tr>
 <tr><td>Minimax H3 Video</td><td>A picture into a video with its own sound, the shape of the picture.</td></tr>
-<tr><td>Minimax H3 Reference</td><td>A video from up to nine reference pictures, with sound, draft and final. What Studios renders H3 clips with.</td></tr>
+<tr><td>Minimax H3 Reference</td><td>A video from up to nine reference pictures, with sound, draft and final. What Studio renders H3 clips with.</td></tr>
 <tr><td>Minimax H3 Character Swap</td><td>The character from a picture put into a guide video, its motion and lips kept.</td></tr>
 <tr><td>Wan High Low</td><td>A picture into a WAN 2.2 clip, with its last frame saved for the next.</td></tr>
 <tr><td>LTX 2.5 Keyframes</td><td>A video with sound from text, or through up to five pictures pinned in time. Core nodes only.</td></tr>
 </tbody>
 </table></div>
-<p>Six more wait under <strong>+</strong> until you add them: <strong>LTX 2.5 Low VRAM</strong> (for cards of about 8 GB), <strong>Anima Turbo</strong> (anime pictures), and four <strong>MOSS-Image</strong> workflows, which Studios can draw its pictures with in place of Krea.</p>
+<p>Six more wait under <strong>+</strong> until you add them: <strong>LTX 2.5 Low VRAM</strong> (for cards of about 8 GB), <strong>Anima Turbo</strong> (anime pictures), and four <strong>MOSS-Image</strong> workflows, which Studio can draw its pictures with in place of Krea.</p>
 
 <h2 id="detection">How a form is made</h2>
 <p>There is nothing to map by hand. The app reads the graph, asks ComfyUI what each node's settings are, and offers the ones that can reach the output: a prompt box, a seed, a model picker, a LoRA stack, a picture box. It knows a muted branch from a live one, an optional second picture from a required one, and an edit instruction from a description. When it gets a role wrong, <strong>Remix fields</strong> on the Workflows page corrects it, with Undo.</p>

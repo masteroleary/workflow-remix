@@ -5,7 +5,7 @@
 WorkflowRemix is a private desktop app for the images, video and audio you make with
 [ComfyUI](https://github.com/Comfy-Org/ComfyUI). Browse your library, open any file to see
 the workflow inside it, and run it again with a new prompt, seed or model, without
-rebuilding a graph. Your library never leaves your computer.
+rebuilding a graph. Your library stays on your computer, and leaves it only when you share a file.
 
 **[Download the latest version](https://github.com/masteroleary/workflow-remix/releases/latest)** ·
 [Website and docs](https://workflowremix.com) ·
@@ -27,14 +27,16 @@ rebuilding a graph. Your library never leaves your computer.
   out as a different world.
 - **Compare models.** Pick several checkpoints and each one renders on the same seeds, so
   what differs is the model and not the noise.
-- **Studios.** Make short videos with MiniMax H3 or LTX-2.5 from characters, clips and
+- **Studio.** Make short videos with MiniMax H3 or LTX-2.5 from characters, clips and
   shots: give each character a face, a voice and named looks, set every picture a render
   takes on a timeline, lock the take you like, and Run renders and joins the lot. An AI
   agent on your own computer can build a whole project with you. Sample projects included.
 - **Video.** Send any picture through an image-to-video workflow, then split, trim and
   join clips in the viewer, or start the next clip from the last frame of this one.
 - **From your phone, privately.** Reach the app over your own Tailscale network. It is
-  never on the public internet. An iPhone app is coming, with Android after it.
+  never on the public internet. A companion app for iPhone and iPad is on the
+  [App Store](https://apps.apple.com/app/workflowremix/id6828135104), with Android to follow;
+  it needs the desktop app running on your computer.
 - **Tutorials.** Short videos of all of it at work are on the
   [website](https://workflowremix.com/tutorials).
 

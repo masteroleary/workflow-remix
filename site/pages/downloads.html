@@ -1,9 +1,9 @@
 <!--
 title: Downloads
-description: Download the WorkflowRemix desktop app for Windows. macOS and Linux versions are on the way.
+description: Download the WorkflowRemix desktop app for Windows, and its companion app for iPhone and iPad. macOS and Linux versions are on the way.
 -->
 <h1>Downloads</h1>
-<p class="lede">The WorkflowRemix desktop app for Windows 10 and 11. It keeps your data in a folder you choose, and updates itself. Versions for macOS and Linux are on the way.</p>
+<p class="lede">The WorkflowRemix desktop app for Windows 10 and 11. It keeps your data in a folder you choose, and updates itself. Versions for macOS and Linux are on the way. For iPhone and iPad there is a <a href="#iphone">companion app</a>, which needs the desktop app running on your computer.</p>
 
 {{downloads}}
 
@@ -14,10 +14,16 @@ description: Download the WorkflowRemix desktop app for Windows. macOS and Linux
 <li><strong>The installers are not code-signed yet.</strong> Windows shows <em>Windows protected your PC</em>: choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
 </ul>
 <p><a href="/docs/getting-started">Getting started</a> walks through the install and the first launch, and the <a href="/tutorials">tutorials</a> show the app at work.</p>
-<div class="callout soon">
-<p class="callout-title">On your phone</p>
-<p>The desktop app already works from your phone's browser over your own Tailscale network (<a href="/docs/remote-access">From your phone</a>). A WorkflowRemix app for iPhone is coming soon, with Android after it.</p>
+
+<h2 id="iphone">iPhone and iPad</h2>
+<ul class="dl-list">
+<li class="dl"><div><p class="dl-os">WorkflowRemix for iPhone and iPad <span class="dl-arch">Companion app</span></p><p class="dl-file">iOS 18 or later · App Store</p></div><a class="btn" href="https://apps.apple.com/app/workflowremix/id6828135104" rel="noopener noreferrer">{{icon:cellphone-link}}App Store</a></li>
+</ul>
+<div class="callout">
+<p class="callout-title">The desktop app is required</p>
+<p>The iPhone and iPad app is a companion to the desktop app, not a copy of it, and does nothing on its own. It shows WorkflowRemix, running on your own computer, on your phone or tablet, over your own Tailscale network. So it needs the desktop app above installed on your computer (Windows, for now), running, with <strong>Settings → Remote access</strong> switched on.</p>
 </div>
+<p><a href="/iphone/support">iPhone app support</a> walks through pairing it with your computer. An Android app is on the way; until then, an Android phone's browser does what the app does (<a href="/docs/remote-access">From your phone</a>).</p>
 
 <h2 id="where">Where the files come from</h2>
 <p>The installers are published as releases at <a href="https://github.com/masteroleary/workflow-remix/releases" rel="noopener noreferrer">github.com/masteroleary/workflow-remix</a>, which is also where an installed copy looks for updates. The buttons above link straight to the files there; this site reads the release list itself, so your browser contacts GitHub only when you click one.</p>

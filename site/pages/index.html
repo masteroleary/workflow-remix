@@ -42,7 +42,7 @@ layout: wide
 <div>
 <p class="eyebrow">For ComfyUI · Windows now, macOS and Linux soon</p>
 <h1>Every file you made is a workflow you can <em>run again</em>.</h1>
-<p class="sub">WorkflowRemix is a private desktop app for the images, video and audio you generate with ComfyUI. Browse the library, open any file to see the workflow inside it, remix it with a new prompt, seed or model, and build short films from your characters. Your library never leaves your computer.</p>
+<p class="sub">WorkflowRemix is a private desktop app for the images, video and audio you generate with ComfyUI. Browse the library, open any file to see the workflow inside it, remix it with a new prompt, seed or model, and build short films from your characters. Your library stays on your computer, and leaves it only when you share a file.</p>
 <div class="cta">
 <a class="btn primary" href="/downloads">{{icon:tray-arrow-down}}Downloads</a>
 <a class="btn" href="#watch">{{icon:play-circle-outline}}See it work</a>
@@ -80,11 +80,11 @@ layout: wide
 <h2>What it does</h2>
 <p class="intro">ComfyUI makes the pictures. WorkflowRemix is where you find them again, keep the good ones, make the next version without rebuilding a graph, and turn characters into short films.</p>
 <ul class="grid">
-<li class="card wide"><img class="card-shot" src="/assets/card-studio.webp" alt="A Studios project: its timeline of clips and shots, with the pictures each render takes as polaroids" width="960" height="540" loading="lazy">
-<p class="card-top"><span class="card-ic">{{icon:movie-open-outline}}</span><span class="tag">Studios</span></p>
+<li class="card wide"><img class="card-shot" src="/assets/card-studio.webp" alt="A Studio project: its timeline of clips and shots, with the pictures each render takes as polaroids" width="960" height="540" loading="lazy">
+<p class="card-top"><span class="card-ic">{{icon:movie-open-outline}}</span><span class="tag">Studio</span></p>
 <h3>Characters, clips and shots, joined into one video</h3>
 <p>Make short videos with MiniMax H3 or LTX-2.5. Give each character a face, a voice and named looks; write clips of timed shots with dialogue; set every picture a render takes on a timeline; lock the take you like, and Run renders and joins the lot. An AI agent on your own computer can build the whole project with you, and nothing changes until you apply it.</p>
-<a href="/docs/studio">Studios →</a></li>
+<a href="/docs/studio">Studio →</a></li>
 <li class="card"><img class="card-shot" src="/assets/card-browse.webp" alt="The media grid in its Mason layout, each tile the shape of its picture" width="960" height="540" loading="lazy">
 <p class="card-top"><span class="card-ic">{{icon:image-multiple-outline}}</span><span class="tag">Media</span></p>
 <h3>Find it by what you asked for</h3>
@@ -113,7 +113,7 @@ layout: wide
 <li class="card"><img class="card-shot" src="/assets/card-agent.webp" alt="The AI agent’s panel beside a project page" width="960" height="540" loading="lazy">
 <p class="card-top"><span class="card-ic">{{icon:lightbulb-on-outline}}</span><span class="tag">AI agent</span></p>
 <h3>An AI agent that stays home</h3>
-<p>Runs on your own computer through Ollama. It writes prompts, builds projects, picks LoRAs and offers renders, beside whatever page you are on, and takes turns with ComfyUI on the graphics card.</p>
+<p>Runs on your own computer, through Ollama or a llama.cpp server. It writes prompts, builds projects, picks LoRAs and offers renders, beside whatever page you are on, and takes turns with ComfyUI on the graphics card.</p>
 <a href="/docs/studio#agent">The AI agent →</a></li>
 <li class="card"><img class="card-shot" src="/assets/card-viewer.webp" alt="The viewer: a picture beside the prompt, model and seed that made it" width="960" height="540" loading="lazy">
 <p class="card-top"><span class="card-ic">{{icon:filmstrip}}</span><span class="tag">Video</span></p>
@@ -122,7 +122,7 @@ layout: wide
 <a href="/docs/browse#viewer">The viewer →</a></li>
 <li class="card"><p class="card-top"><span class="card-ic">{{icon:cellphone-link}}</span><span class="tag">Phone</span></p>
 <h3>From your phone, privately</h3>
-<p>Browse, run and watch jobs over your own Tailscale network. It is never on the public internet, and a phone can use the app without being able to change the computer. An iPhone app is coming, with Android after it.</p>
+<p>Browse, run and watch jobs over your own Tailscale network. It is never on the public internet, and a phone can use the app without being able to change the computer. A companion app for iPhone and iPad is on the App Store, with Android to follow.</p>
 <a href="/docs/remote-access">From your phone →</a></li>
 </ul>
 </div>
@@ -133,7 +133,7 @@ layout: wide
 <div>
 <h2>Written by the AI agent</h2>
 <p class="intro">The Resonant Bloom is one of the sample projects. The agent wrote it from a one-line ask: five shots of a woman in a glowing greenhouse, her voice, the light and the score. This is that project rendered as it ships, pictures, sound and all, with no edits.</p>
-<p><a class="btn" href="/docs/studio">{{icon:movie-open-outline}}Studios</a></p>
+<p><a class="btn" href="/docs/studio">{{icon:movie-open-outline}}Studio</a></p>
 </div>
 <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><video src="/assets/studio-bloom.mp4" poster="/assets/studio-bloom.jpg" width="1344" height="768" controls playsinline preload="none"></video><figcaption>The Resonant Bloom: fifteen seconds on MiniMax H3, with its own sound.</figcaption></figure>
 </div>
@@ -162,13 +162,13 @@ layout: wide
 <p><a class="btn" href="/docs/privacy">Privacy and security in full</a> <a class="btn" href="/tutorials/privacy">{{icon:play-circle-outline}}Watch it</a></p>
 </div>
 <ul class="checks">
-<li><strong>Your library never leaves the machine.</strong> Media is served straight off your disk. Nothing phones home.</li>
+<li><strong>Your library stays on the machine.</strong> Media is served straight off your disk. Nothing phones home, and a bot you connect sees or shares only the files you allow.</li>
 <li><strong>It runs only in its own window, and loads nothing from the internet.</strong> The window refuses any request that is not to the app itself.</li>
 <li><strong>Every privacy choice, one question at a time.</strong> A short setup walks through the password, caching, blur, safe mode, search indexing and secure wipe.</li>
 <li><strong>Blur that comes back by itself.</strong> One tap blurs every picture, and whenever the app goes out of sight it is back on when you return.</li>
 <li><strong>A shield, and a demo mode.</strong> Hide every file your word list or an NSFW tag flags. Demo mode also hides the models, LoRAs and workflows tagged NSFW, so you can show the app to anyone.</li>
 <li><strong>Nothing is cached on disk by default</strong>, and the app warns you if system search can read your folders.</li>
-<li><strong>One background request, and it is named.</strong> The update check tells GitHub your IP address and that a copy is checking. No account, no licence server, no analytics, no crash reports.</li>
+<li><strong>One background request, and it is named.</strong> The update check tells GitHub your IP address and that a copy is checking. No account, no licence server, no analytics, no crash reports. Cloud connectors for a bot, if you switch them on, keep one connection open to WorkflowRemix's hub.</li>
 </ul>
 </div>
 </section>
@@ -181,7 +181,7 @@ layout: wide
 <p><a class="btn" href="/docs/privacy#secure-wipe">How secure wipe works</a></p>
 </div>
 <ul class="checks">
-<li><strong>Secure wipe, part by part.</strong> Tick what goes: your library, ComfyUI's input, output and cache, the prompt library, Studios' projects, the job list, logs and more. Back it up first or not. No admin rights; it runs in the app.</li>
+<li><strong>Secure wipe, part by part.</strong> Tick what goes: your library, ComfyUI's input, output and cache, the prompt library, Studio's projects, the job list, logs and more. Back it up first or not. No admin rights; it runs in the app.</li>
 <li><strong>A panic password.</strong> A second password on the lock screen that erases instead of letting you in. If you are made to open the app, it opens onto nothing.</li>
 <li><strong>Clears Windows' own trail too</strong>, if you ask: the Recent-files list and jump lists.</li>
 <li><strong>Ready to sell or hand on.</strong> The app points you to the operating system's own encryption and reset, and never reaches past its own data itself.</li>

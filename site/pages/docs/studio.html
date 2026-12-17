@@ -1,12 +1,12 @@
 <!--
-title: Studios
+title: Studio
 description: Make short videos in WorkflowRemix from characters, clips and shots, with MiniMax H3 or LTX-2.5, on a timeline, with an AI agent that runs on your own computer.
 section: docs
 order: 6
 -->
-<h1>Studios</h1>
+<h1>Studio</h1>
 <p class="lede">The part of the app for making short videos out of characters: a project is sequences of clips, each clip a render of its own, joined into one video when you press Run. It renders with <strong>MiniMax H3</strong> or <strong>LTX-2.5</strong>, draws its pictures with Krea, and has an AI agent on your own computer that can build a whole project with you.</p>
-<p>Its pages are under <strong>Studios</strong> in the sidebar: Projects, Characters, Templates and Preferences. Each video engine has a switch in <strong>Settings → Studios</strong>.</p>
+<p>Its pages are under <strong>Studio</strong> in the sidebar: Projects, Characters, Templates and Preferences. Each video engine has a switch in <strong>Settings → Studios</strong>.</p>
 
 <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><video src="/assets/studio-bloom.mp4" poster="/assets/studio-bloom.jpg" width="1344" height="768" controls playsinline preload="metadata"></video><figcaption><strong>The Resonant Bloom</strong>, one of the sample projects. The AI agent wrote it from a one-line ask: five shots of a woman in a glowing greenhouse, in one fifteen-second clip with its own sound. This video was rendered from that project as it ships, on MiniMax H3, pictures and all.</figcaption></figure>
 
@@ -27,9 +27,9 @@ order: 6
 <h2 id="project">Sequences, clips and shots</h2>
 <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><img src="/assets/shot-studio-project.webp" alt="A project page: a timeline of its sequence, its clip and shots as wide as their seconds, with the pictures each render takes as polaroids" width="1920" height="1080" loading="lazy"><figcaption>The project page is a timeline. Each clip is a render; the polaroids are the pictures it takes.</figcaption></figure>
 <ul>
-<li><strong>A shot</strong> is one camera shot: its prompt, its length in seconds, an optional line of dialogue, and an optional reference picture.</li>
+<li><strong>A shot</strong> is one camera shot: its prompt, its length in seconds, an optional line of dialogue or narration heard off screen, and an optional reference picture.</li>
 <li><strong>A clip</strong> is one render, up to fifteen seconds on H3 and twenty on LTX-2.5. Its scene is said once for all its shots, and it casts its characters as Subject 1, Subject 2 and so on. Each clip has its own engine, LoRAs, seed, takes and first and last frames, and can start on the last frame of the clip before it.</li>
-<li><strong>A sequence</strong> is clips in order, with a soundscape and a score. Run joins every sequence that is not set to <strong>Omit from Run</strong> into the project's video.</li>
+<li><strong>A sequence</strong> is clips in order, with a soundscape and a score. Its <strong>Music / Sound</strong> row, under the shots, holds music or sound that carries on across the joins, each section with samples to hear and lock before you run. Run joins every sequence that is not set to <strong>Omit from Run</strong> into the project's video.</li>
 </ul>
 <p>The project page shows every sequence as a section of a timeline, each piece as wide as its seconds, against the engine's limit. Press a clip or a shot and its form opens underneath, with a breadcrumb of where you are and what you can do there. Drag pieces to reorder them, or turn a shot into a clip of its own with <strong>Convert to Clip</strong>. Rename anything and the folder its files are saved in is renamed to match.</p>
 
@@ -62,14 +62,14 @@ order: 6
 <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><img src="/assets/shot-studio-takes.webp" alt="The Takes tab: the last Run’s video, with the clip’s prompt under it, highlighted as it plays" width="1920" height="1080" loading="lazy"><figcaption>The Takes tab: the last Run's video, with its prompt following along as it plays.</figcaption></figure>
 <ul>
 <li><strong>Render Clip</strong> renders one clip on its own as a quick <strong>Draft</strong> or a <strong>Final</strong>. Each render is a take with its own seed. When a draft looks right, <strong>Lock this seed</strong>, and <strong>Make final</strong> renders that same take at full quality.</li>
-<li><strong>Run</strong> renders every clip final, in order, with its locked seed, and joins them: a clip that carries on waits for the one before and starts on its last frame. Run on another project meanwhile is queued.</li>
+<li><strong>Run</strong> renders every clip final, in order, with its locked seed, and joins them: a clip that carries on waits for the one before and starts on its last frame. A clip whose seed is locked and that has not changed since that take is kept as it is, not rendered again. Run on another project meanwhile is queued.</li>
 <li><strong>Join takes</strong> strings the clips' takes together into a preview, with nothing rendered.</li>
 <li>Under each video, <strong>the prompt follows along</strong> as it plays, the shot on screen lit. Press a shot to jump the video there.</li>
 </ul>
 
 <h2 id="agent">The AI agent</h2>
 <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><img src="/assets/shot-studio-agent.webp" alt="The AI agent’s panel beside a project page, with its steps and suggestions" width="1920" height="1080" loading="lazy"><figcaption>The agent works beside the page, and the page follows what it changes.</figcaption></figure>
-<p>An agent that runs on <strong>your own computer</strong>, through <a href="https://ollama.com" rel="noopener noreferrer">Ollama</a>, set up in <strong>Settings → Ollama Toolcall Agent</strong>. Nothing you say to it is logged or kept. Press <strong>AI</strong> on a project and it opens as a panel beside the page, and stays open as you move around the app.</p>
+<p>An agent that runs on <strong>your own computer</strong>, through <a href="https://ollama.com" rel="noopener noreferrer">Ollama</a> or a llama.cpp server, set up in <strong>Settings → Ollama Toolcall Agent</strong>. Nothing you say to it is logged or kept. Press <strong>AI</strong> on a project and it opens as a panel beside the page, and stays open as you move around the app.</p>
 <ul>
 <li><strong>It can do what you can</strong>: write and rework characters, clips and shots, cast your own characters, draw storyboards, pick pictures into frames, set LoRAs at their recommended strengths, and offer renders. Every change comes back as a card with before and after, and <strong>nothing changes until you apply it</strong>.</li>
 <li><strong>It works in steps</strong>: storyboard, clips, images, LoRAs and drafts. <strong>Follow the AI</strong> takes the page to whatever it is changing, and <strong>Don't ask</strong> lets it carry on through the steps by itself, render the finals at the end, and stop when you say.</li>
@@ -90,11 +90,11 @@ order: 6
 <tr><td>Needs</td><td>The MiniMax H3 models</td><td>The LTX-2.5 models (gated: a free Hugging Face token), and 32 GB of graphics memory by Lightricks' own figure</td></tr>
 </tbody>
 </table>
-<p>Prompts are written the way each engine reads them, through templates on the <strong>Templates</strong> page: a cast and shots, H3's second-by-second timeline, H3's own schema, and LTX's one take or a take with cuts. Edit them or write your own with keywords like <code>[clips]</code> and <code>[shots]</code>. Pictures are drawn with Krea, or with MOSS-Image if you choose it in <strong>Studios → Preferences</strong>.</p>
+<p>Prompts are written the way each engine reads them, through templates on the <strong>Templates</strong> page: a cast and shots, H3's second-by-second timeline, H3's own schema, and LTX's one take or a take with cuts. Edit them or write your own with keywords like <code>[clips]</code> and <code>[shots]</code>. Pictures are drawn with Krea, or with MOSS-Image if you choose it in <strong>Studio → Preferences</strong>.</p>
 
 <h2 id="needs">What it needs</h2>
 <ul>
 <li>A ComfyUI that can run the engine you pick, and Krea for the pictures. <strong>Enable</strong> lists anything missing, with a download where the app knows the file.</li>
-<li>For the AI agent, optionally: Ollama with a model good at tool use, on your own computer.</li>
+<li>For the AI agent, optionally: Ollama or a llama.cpp server with a model good at tool use, on your own computer.</li>
 <li>Every prompt is read by the app's built-in safeguard before it is shown or run (see <a href="/docs/privacy#safeguard">Privacy and security</a>).</li>
 </ul>
