@@ -36,7 +36,7 @@ order: 8
 <li>Tailscale named an account for it. A <em>tagged</em> device carries none and is turned away, so <strong>never tag the phone</strong>;</li>
 <li>with <em>Only my Tailscale account</em> on, which it is unless you switch it off, that account is yours.</li>
 </ul>
-<p>Then the password. Wrong guesses are limited per account. A phone stays signed in for 8 hours while in use and signs in again after a week however much it is used. <strong>Settings → Security → Sign out every device</strong>, pressed at the computer, ends every session at once.</p>
+<p>Then the password. Wrong guesses are limited per account. A phone stays signed in for 8 hours while in use and signs in again after a week however much it is used. <strong>Settings → Security → Sign out every device</strong>, pressed at the computer, ends every session at once. To shut out one device, a phone you lost for instance, choose it under <strong>Devices</strong> on the Remote access page and press <strong>Disconnect</strong>: it stays out until you press <strong>Link again</strong>.</p>
 
 <h2 id="phone">On your phone</h2>
 <div class="table-wrap"><table>
@@ -62,7 +62,7 @@ order: 8
 </tbody>
 </table></div>
 <p>Settings on a phone are shown read-only, with a line saying where to change them. Of ComfyUI itself a phone reaches only the handful of calls the app makes: queue a run, read the queue, cancel, upload an input image. The rest of ComfyUI's own interface is not reachable through the app.</p>
-<p><strong>Safe mode is held on</strong> for every remote device: a file your filter list flags is not shown there at all, and neither is the list. <em>Show flagged media on remote devices</em>, ticked at the computer, lifts that.</p>
+<p><strong>Safe mode is held on</strong> for every remote device: a file your filter list flags is not shown there at all, and neither is the list. <em>Show flagged media on remote devices</em>, ticked at the computer, lifts that, except in the Android app from an app store. That app follows its store's rules: it always hides flagged media, goes by some words of its own as well as yours, and does not start a run whose prompt has one of them. A folder that has hidden files says so.</p>
 
 <h2 id="lock-down">Locking your tailnet down</h2>
 <p>Some protections only Tailscale can give. The Remote access page lists them under <em>Lock it down</em>:</p>
