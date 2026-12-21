@@ -1,7 +1,7 @@
 <!--
 title: From your phone
 nav: From your phone
-description: Use WorkflowRemix from your phone over your own Tailscale network: how to switch it on, what a phone may do, how to lock it down, and the companion app for iPhone and iPad.
+description: Use WorkflowRemix from your phone over your own Tailscale network: how to switch it on, what a phone may do, how to lock it down, and the companion apps for iPhone, iPad and Android.
 section: docs
 order: 8
 -->
@@ -9,8 +9,8 @@ order: 8
 <p class="lede">Browse, remix, run and watch your jobs from your phone, over your own Tailscale network and only over it. The app is never on the public internet. Off unless you switch it on in <strong>Settings → Remote access</strong>.</p>
 
 <div class="callout soon">
-<p class="callout-title">The iPhone and iPad app</p>
-<p>WorkflowRemix for iPhone and iPad is <a href="https://apps.apple.com/app/workflowremix/id6828135104" rel="noopener noreferrer">on the App Store</a>. It is a companion app: it shows the desktop app running on your computer, so it needs that app running, with remote access switched on as below. It pairs from a code on your computer's screen and carries Tailscale inside itself, so the phone needs no Tailscale app (<a href="/iphone/support">iPhone app support</a>). An Android app is on the way; until then, your phone's browser does everything below.</p>
+<p class="callout-title">The phone app</p>
+<p>WorkflowRemix is on the <a href="https://apps.apple.com/app/workflowremix/id6828135104" rel="noopener noreferrer">App Store</a> for iPhone and iPad, and on <a href="https://play.google.com/store/apps/details?id=com.workflowremix.app" rel="noopener noreferrer">Google Play</a> for Android phones and tablets. It is a companion app: it shows the desktop app running on your computer, so it needs that app running, with remote access switched on as below. It pairs from a code on your computer's screen and carries Tailscale inside itself, so the phone needs no Tailscale app (<a href="/iphone/support">iPhone app support</a>, <a href="/android/support">Android app support</a>). Your phone's browser works too, as below.</p>
 </div>
 
 <h2 id="how">How it works</h2>
@@ -42,7 +42,7 @@ order: 8
 <div class="table-wrap"><table>
 <thead><tr><th>Way in</th><th>Needs</th><th>Keeps on the phone</th></tr></thead>
 <tbody>
-<tr><td>The <a href="/iphone/support">iPhone and iPad app</a> <em>(Android coming)</em></td><td>A pairing code on the computer's screen. No Tailscale app: it joins your tailnet itself, as a device of its own.</td><td>Nothing in backups or the app switcher.</td></tr>
+<tr><td>The app for <a href="/iphone/support">iPhone and iPad</a> or <a href="/android/support">Android</a></td><td>A pairing code on the computer's screen. No Tailscale app: it joins your tailnet itself, as a device of its own.</td><td>Nothing in backups or the app switcher.</td></tr>
 <tr><td>A home-screen web app</td><td>The Tailscale app on the phone, signed in with your account.</td><td>Its data goes into the phone's backups.</td></tr>
 <tr><td>A private browser tab</td><td>The Tailscale app on the phone, signed in with your account.</td><td>Nothing, the job list included.</td></tr>
 </tbody>

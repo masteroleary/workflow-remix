@@ -34,8 +34,9 @@ rebuilding a graph. Your library stays on your computer, and leaves it only when
 - **Video.** Send any picture through an image-to-video workflow, then split, trim and
   join clips in the viewer, or start the next clip from the last frame of this one.
 - **From your phone, privately.** Reach the app over your own Tailscale network. It is
-  never on the public internet. A companion app for iPhone and iPad is on the
-  [App Store](https://apps.apple.com/app/workflowremix/id6828135104), with Android to follow;
+  never on the public internet. The companion app is on the
+  [App Store](https://apps.apple.com/app/workflowremix/id6828135104) for iPhone and iPad and on
+  [Google Play](https://play.google.com/store/apps/details?id=com.workflowremix.app) for Android;
   it needs the desktop app running on your computer.
 - **Tutorials.** Short videos of all of it at work are on the
   [website](https://workflowremix.com/tutorials).
