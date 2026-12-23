@@ -13,6 +13,7 @@ const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
 const ICONS = require('./icons.js');
+const { bucketFrom, signedUrl } = require('./bucket.js');
 
 const ROOT = __dirname;
 const RELEASES = 'https://github.com/masteroleary/workflow-remix/releases';
@@ -43,6 +44,7 @@ const TYPES = {
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
   '.mp4': 'video/mp4',
+  '.apk': 'application/vnd.android.package-archive',
   '.txt': 'text/plain; charset=utf-8',
   '.woff2': 'font/woff2',
 };
@@ -284,6 +286,21 @@ function renderReleaseShort(feeds) {
   return any.length ? `Version ${esc(any[0].version)}` : 'First release soon';
 }
 
+// The Android app that is downloaded from here. The file is in the storage bucket (bucket.js), not in this folder;
+// android-direct.json holds its version, size and checksum, written from the file as it was uploaded.
+function directApp({ version, size, sha256 }) {
+  if (!/^\d+\.\d+\.\d+$/.test(version) || !Number.isInteger(size) || size < 1 || !/^[0-9a-f]{64}$/.test(sha256)) {
+    throw new Error('android-direct.json does not hold a version, a size and a checksum');
+  }
+  const file = `WorkflowRemix-Direct-${version}.apk`;
+  return { file, key: 'android/' + file, version, size, sha256 };
+}
+const renderDirect = (a) => `<ul class="dl-list">
+<li class="dl"><div><p class="dl-os">WorkflowRemix Direct <span class="dl-arch">Version ${esc(a.version)}</span></p>`
+  + `<p class="dl-file">${esc(a.file)} · ${fmtSize(a.size)}</p></div>`
+  + `<a class="btn primary" href="/assets/${esc(a.file)}">${icon('tray-arrow-down')}Download</a></li>
+</ul>`;
+
 // ── The site ─────────────────────────────────────────────────────────────────
 
 function createSite(opts = {}) {
@@ -299,6 +316,9 @@ function createSite(opts = {}) {
   const css = fs.readFileSync(path.join(ROOT, 'assets', 'site.css'));
   const cssV = crypto.createHash('sha256').update(css).digest('hex').slice(0, 12);
   const feeds = {};
+  const direct = directApp(JSON.parse(fs.readFileSync(path.join(ROOT, 'android-direct.json'), 'utf8')));
+  const bucket = bucketFrom(opts.env || process.env);
+  if (!bucket) log('[site] no DOWNLOADS_ settings: the Android app cannot be downloaded');
   const routes = new Map();
 
   function entry(body, type, extra) {
@@ -339,6 +359,8 @@ function createSite(opts = {}) {
       'release-line': renderReleaseLine(feeds),
       policy,
       licence,
+      'android-direct': renderDirect(direct),
+      'android-direct-sum': direct.sha256,
     });
     let main;
     const side = page.meta.section ? sideNav(page) : null;
@@ -376,13 +398,13 @@ ${side.pager}
       tabs,
       'release-short': renderReleaseShort(feeds),
       main,
-      robots: page.meta.hidden ? '<meta name="robots" content="noindex">' : '',
+      robots: page.meta.hidden || page.meta.unlisted ? '<meta name="robots" content="noindex">' : '',
     });
   }
 
   function build() {
     for (const page of pages) {
-      routes.set(page.route, entry(renderPage(page), 'text/html; charset=utf-8', { hidden: !!page.meta.hidden }));
+      routes.set(page.route, entry(renderPage(page), 'text/html; charset=utf-8', { hidden: !!page.meta.hidden, unlisted: !!page.meta.unlisted }));
     }
   }
 
@@ -394,7 +416,9 @@ ${side.pager}
     routes.set('/assets/' + name, e);
     if (/^(favicon\.(ico|svg)|apple-touch-icon\.png)$/.test(name)) routes.set('/' + name, e);
   }
-  const listed = pages.filter((p) => !p.meta.hidden).map((p) => p.route).sort();
+  routes.set('/assets/' + direct.file, entry('', TYPES['.apk'], { unlisted: true, key: direct.key }));
+  // `unlisted: yes` on a page: it answers at its address, and nothing here leads to it.
+  const listed = pages.filter((p) => !p.meta.hidden && !p.meta.unlisted).map((p) => p.route).sort();
   routes.set('/robots.txt', entry(`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`, TYPES['.txt']));
   routes.set('/sitemap.xml', entry('<?xml version="1.0" encoding="UTF-8"?>\n'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -413,6 +437,7 @@ ${side.pager}
   function send(req, res, e, status, url) {
     res.statusCode = status;
     res.setHeader('Content-Type', e.type);
+    if (e.unlisted) res.setHeader('X-Robots-Tag', 'noindex');
     const pinned = e.v && url && url.searchParams.get('v') === e.v;
     res.setHeader('Cache-Control', pinned ? 'public, max-age=31536000, immutable' : (e.cache || 'no-cache'));
     let body = e.buf;
@@ -450,6 +475,17 @@ ${side.pager}
     }
     res.setHeader('Content-Length', body.length);
     res.end(req.method === 'HEAD' ? undefined : body);
+  }
+
+  // A file in the bucket: sent on to an address made for this one request. A download that breaks off is taken up
+  // again from here, and so from a new address.
+  function sendOn(req, res, e) {
+    res.setHeader('X-Robots-Tag', 'noindex');
+    if (!bucket) return plain(res, 503, 'This download is not available right now. Please try again later.');
+    res.statusCode = 302;
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Location', signedUrl(bucket, e.key, { method: req.method }));
+    return res.end();
   }
 
   function handle(req, res) {
@@ -499,6 +535,7 @@ ${side.pager}
     }
     const e = routes.get(p);
     if (!e || e.hidden) return send(req, res, routes.get('/404'), 404, url);
+    if (e.key) return sendOn(req, res, e);
     return send(req, res, e, 200, url);
   }
 
@@ -553,4 +590,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { createSite, parseFeed, renderPolicy, renderLicence, renderDownloads, icon };
+module.exports = { createSite, parseFeed, renderPolicy, renderLicence, renderDownloads, directApp, icon };

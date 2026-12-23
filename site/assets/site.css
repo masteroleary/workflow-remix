@@ -548,3 +548,10 @@ td:first-child{font-weight:600}
 .vid-len{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--text3);letter-spacing:.04em}
 .vids a{margin-top:auto;padding-top:.45rem;font-weight:600;font-size:.92rem;text-decoration:none}
 .vids a:hover{text-decoration:underline}
+
+/* The Android app downloaded from here (pages/android/direct.html): its address as a code, for a computer's screen only. */
+.direct-scan{display:flex;align-items:center;gap:1.2rem;margin:0 0 1.6rem}
+.direct-scan img{flex:none;border-radius:var(--r);background:#fff}
+.direct-scan p{margin:0;max-width:26rem}
+@media (max-width:760px),(pointer:coarse){.direct-scan{display:none}}
+.direct-sum code{overflow-wrap:anywhere}

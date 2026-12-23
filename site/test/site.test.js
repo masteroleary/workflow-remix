@@ -8,16 +8,19 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const zlib = require('zlib');
-const { createSite, parseFeed, renderPolicy } = require('../server.js');
+const { createSite, parseFeed, renderPolicy, directApp } = require('../server.js');
+const { signedUrl } = require('../bucket.js');
 
 const ORIGIN = 'https://workflowremix.com';
 const WIN = "version: 1.2.3\nfiles:\n  - url: WorkflowRemix-Setup-1.2.3.exe\n    sha512: abc==\n    size: 112026411\npath: WorkflowRemix-Setup-1.2.3.exe\nsha512: abc==\nreleaseDate: '2026-11-02T10:00:00.000Z'\n";
 const MAC = "version: 1.2.3\nfiles:\n  - url: WorkflowRemix-1.2.3-arm64.dmg\n    sha512: a\n    size: 120000000\n  - url: WorkflowRemix-1.2.3-x64.dmg\n    sha512: a\n    size: 125000000\n  - url: WorkflowRemix-1.2.3-arm64-mac.zip\n    sha512: a\n    size: 118000000\nreleaseDate: '2026-11-02T10:05:00.000Z'\n";
 const LINUX = "version: 1.2.3\nfiles:\n  - url: WorkflowRemix-1.2.3.AppImage\n    sha512: a\n    size: 130000000\nreleaseDate: '2026-11-02T10:02:00.000Z'\n";
 
-async function start(feeds = {}) {
+const BUCKET = { DOWNLOADS_BUCKET: 'files-x1', DOWNLOADS_ENDPOINT: 'https://bucket.invalid', DOWNLOADS_REGION: 'auto', DOWNLOADS_KEY_ID: 'id', DOWNLOADS_KEY_SECRET: 'not-a-secret' };
+
+async function start(feeds = {}, env = BUCKET) {
   const state = { feeds };
-  const site = createSite({ origin: ORIGIN, log: () => {}, fetchFeed: async (file) => (file in state.feeds ? state.feeds[file] : '') });
+  const site = createSite({ origin: ORIGIN, env, log: () => {}, fetchFeed: async (file) => (file in state.feeds ? state.feeds[file] : '') });
   const server = http.createServer(site.handler);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
@@ -411,10 +414,62 @@ test('the sitemap lists what a visitor can reach', async () => {
   try {
     const xml = (await s.get('/sitemap.xml')).body.toString('utf8');
     const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
-    assert.deepEqual(locs, visible(s.site).map((p) => ORIGIN + p.route).sort());
+    assert.deepEqual(locs, visible(s.site).filter((p) => !p.meta.unlisted).map((p) => ORIGIN + p.route).sort());
     assert.ok(!xml.includes('/404'));
     assert.match((await s.get('/robots.txt')).body.toString('utf8'), /Sitemap: https:\/\/workflowremix\.com\/sitemap\.xml/);
   } finally { await s.close(); }
+});
+
+// Google Play does not let an app, its listing or what they lead to point at a build its store did not check, so the page of
+// the one that is not from a store answers at its address and is led to by nothing here.
+test('the Android app\'s own page: served with its file, and led to by nothing on the site', async () => {
+  const s = await start({ 'latest.yml': WIN });
+  try {
+    await s.site.refreshReleases();
+    assert.deepEqual(s.site.pages.filter((p) => p.meta.unlisted).map((p) => p.route), ['/android/direct']);
+    const live = { headers: { host: 'workflowremix.com', 'x-forwarded-proto': 'https' } };
+    const page = await s.get('/android/direct', live);
+    const html = page.body.toString('utf8');
+    assert.equal(page.status, 200);
+    assert.equal(page.headers['x-robots-tag'], 'noindex');
+    assert.match(html, /<meta name="robots" content="noindex">/);
+    // Its file: one, named by its version, as the page says it is, and in the bucket rather than in this folder.
+    const app = directApp(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'android-direct.json'), 'utf8')));
+    assert.deepEqual([...html.matchAll(/href="([^"]+\.apk)"/g)].map((m) => m[1]), ['/assets/' + app.file]);
+    assert.ok(html.includes('Version ' + app.version) && html.includes(app.sha256));
+    assert.deepEqual(fs.readdirSync(path.join(__dirname, '..', 'assets')).filter((n) => n.endsWith('.apk')), []);
+    for (const method of ['GET', 'HEAD']) {
+      const apk = await s.get('/assets/' + app.file, { ...live, method });
+      assert.deepEqual([apk.status, apk.headers['cache-control'], apk.headers['x-robots-tag'], apk.body.length], [302, 'no-store', 'noindex', 0]);
+      const to = new URL(apk.headers.location);
+      assert.equal(to.origin + to.pathname, 'https://files-x1.bucket.invalid/android/' + app.file);
+      assert.equal(to.searchParams.get('X-Amz-Expires'), '3600');
+      assert.ok(!apk.headers.location.includes('not-a-secret'));
+    }
+    // Nothing else says a word of it: no page, no sitemap, no robots.txt.
+    for (const [route, e] of s.site.routes) {
+      if (route === '/android/direct' || !/^text\/(html|plain)|xml/.test(e.type)) continue;
+      assert.doesNotMatch(e.buf.toString('utf8'), /android\/direct|WorkflowRemix[- ]Direct|\.apk/i, route);
+    }
+  } finally { await s.close(); }
+});
+
+test('without the bucket\'s settings the download says so, and the site still runs', async () => {
+  const s = await start({}, {});
+  try {
+    const link = /href="(\/assets\/[^"]+\.apk)"/.exec((await s.get('/android/direct')).body.toString('utf8'))[1];
+    const r = await s.get(link);
+    assert.equal(r.status, 503);
+    assert.match(r.body.toString('utf8'), /not available right now/);
+  } finally { await s.close(); }
+});
+
+// The worked example in Amazon's own description of Signature Version 4 query strings; its key is a published one.
+test('a bucket address is signed as S3 expects', () => {
+  const b = { bucket: 'examplebucket', endpoint: 'https://s3.amazonaws.com', region: 'us-east-1', id: 'AKIAIOSFODNN7EXAMPLE', secret: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY' };
+  const url = signedUrl(b, 'test.txt', { seconds: 86400, now: new Date('2013-05-24T00:00:00Z') });
+  assert.equal(url, 'https://examplebucket.s3.amazonaws.com/test.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAIOSFODNN7EXAMPLE%2F20130524%2Fus-east-1%2Fs3%2Faws4_request'
+    + '&X-Amz-Date=20130524T000000Z&X-Amz-Expires=86400&X-Amz-SignedHeaders=host&X-Amz-Signature=aeeed9bbccd4d02ee5c0109b86d86835f995330da4c265957d157751f604d404');
 });
 
 test('sections list their pages in order, with the way on', async () => {
