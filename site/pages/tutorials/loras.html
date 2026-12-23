@@ -1,0 +1,24 @@
+<!--
+title: Your LoRAs: describe them, star them, see what they do
+description: A two-minute video of Settings → Your models & LoRAs: every LoRA and model your ComfyUI has, listed under the model it is made for, searched by tag or name, described for the AI, starred as a favorite, filled in by your bot from Civitai, and remixed to see how a LoRA and its strength change a picture.
+section: tutorials
+order: 6
+nav: Your LoRAs
+-->
+<h1>Your LoRAs: describe them, star them, see what they do</h1>
+<p class="lede">Settings → Your models &amp; LoRAs lists every LoRA and model your ComfyUI has, under the model each one is made for. Say what each is for, and the AI chats and Studio choose them by what you wrote. Then remix with one, and see what it does to a picture.</p>
+
+<figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><video src="/assets/tutorial-loras.mp4" poster="/assets/tutorial-loras.jpg" width="1920" height="1080" controls playsinline preload="metadata"></video><figcaption>A realism LoRA for Krea 2, described and starred, then one prompt on one locked seed three times: with the LoRA at its strength, without it, and stronger.</figcaption></figure>
+
+<h2 id="steps">The steps</h2>
+<ol class="steps">
+<li><strong>Open Your models &amp; LoRAs</strong>, pinned under Settings in the sidebar. Each LoRA is listed under the model it is made for. Pick a model above the list to see only its LoRAs, or search them by name or tag.</li>
+<li><strong>Press Describe on one.</strong> Give it a title, the models it is made for, tags to find it by, the strength it works best at, an example prompt, and notes for the AI: its trigger words, what it does, how to prompt it.</li>
+<li><strong>The AI reads what you wrote.</strong> The AI chats and Studio's LoRAs tab choose a LoRA, and its strength, by its notes.</li>
+<li><strong>Star it</strong> to make it a favorite: the Remix page shows the star beside its name. <em>Favorites first</em> sorts your favorites to the top under each model, and a tag under a LoRA shows every one with that tag.</li>
+<li><strong>Let your bot fill them in.</strong> Connect your bot to WorkflowRemix through MCP (Settings → Agents &amp; Bots), and press <em>Copy prompt</em> for a request to send it: it looks each LoRA up on Civitai and fills in what is missing, its description, settings and example prompt.</li>
+<li><strong>Press Remix</strong> to open the workflow it is made for, with it picked at its strength and its example prompt in the prompt box.</li>
+<li><strong>See what it does.</strong> Lock one seed, then run with the LoRA, without it, and stronger. The higher its strength, the more it pulls the picture its way, and too strong can overdo it.</li>
+<li><strong>Use as preview</strong> on the picture you like, and it shows at the start of the LoRA's row. Click it to open the picture with the workflow that made it.</li>
+</ol>
+<p>The trash button on a row deletes the file itself from ComfyUI's folder, for good, after asking. The Models tab does all of this for your models. More is in <a href="/docs/workflows#download">Workflows</a>.</p>

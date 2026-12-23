@@ -10,7 +10,7 @@ order: 6
 
 <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><video src="/assets/studio-bloom.mp4" poster="/assets/studio-bloom.jpg" width="1344" height="768" controls playsinline preload="metadata"></video><figcaption><strong>The Resonant Bloom</strong>, one of the sample projects. The AI agent wrote it from a one-line ask: five shots of a woman in a glowing greenhouse, in one fifteen-second clip with its own sound. This video was rendered from that project as it ships, on MiniMax H3, pictures and all.</figcaption></figure>
 
-<p>Watch it being done: <a href="/tutorials/ai-project">a project built by the AI from one sentence</a>, <a href="/tutorials/images">a project's pictures set up on its Images tab</a>, and <a href="/tutorials/character-swap">a character swapped into a finished video</a>.</p>
+<p>Watch it being done: <a href="/tutorials/ai-project">a project built by the AI from one sentence</a>, <a href="/tutorials/images">a project's pictures set up on its Images tab</a>, <a href="/tutorials/review-as-we-go">each clip checked as the run makes it</a>, and <a href="/tutorials/character-swap">a character swapped into a finished video</a>.</p>
 
 <h2 id="start">Start a project</h2>
 <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><img src="/assets/shot-studio-setup.webp" alt="A new project’s setup screen: the engine, the frame, the resolution and Turbo, each as a card" width="1920" height="1080" loading="lazy"><figcaption>A new project asks how it renders first: the engine, the frame, the resolution and Turbo.</figcaption></figure>
@@ -63,6 +63,7 @@ order: 6
 <ul>
 <li><strong>Render Clip</strong> renders one clip on its own as a quick <strong>Draft</strong> or a <strong>Final</strong>. Each render is a take with its own seed. When a draft looks right, <strong>Lock this seed</strong>, and <strong>Make final</strong> renders that same take at full quality.</li>
 <li><strong>Run</strong> renders every clip final, in order, with its locked seed, and joins them: a clip that carries on waits for the one before and starts on its last frame. A clip whose seed is locked and that has not changed since that take is kept as it is, not rendered again. Run on another project meanwhile is queued.</li>
+<li><strong>Review as we go</strong>, a switch on the Run page, stops the run after each clip and shows it to you: Render again with changed prompts, Edit image, pick the frame the next clip starts on, then Continue, which keeps the take and locks its seed. The project keeps the switch, and you can leave the page while a clip waits. <a href="/tutorials/review-as-we-go">A video</a> shows it.</li>
 <li><strong>Join takes</strong> strings the clips' takes together into a preview, with nothing rendered.</li>
 <li>Under each video, <strong>the prompt follows along</strong> as it plays, the shot on screen lit. Press a shot to jump the video there.</li>
 </ul>
