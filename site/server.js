@@ -2,7 +2,8 @@
 // The WorkflowRemix website. Plain pages, wrapped in one layout as the server starts:
 // no build step, no dependencies, no script sent to a browser, and nothing loaded from
 // anywhere but this server — the typefaces and the icons included (assets/*.woff2, and
-// icons.js written into the pages as inline SVG). The one request it makes itself is for the public release
+// icons.js written into the pages as inline SVG) — but the site's own storage bucket (bucket.js), which holds the
+// tutorial videos and the Android app downloaded from here. The one request it makes itself is for the public release
 // feeds (latest*.yml), so the Downloads page can link the installers without a visitor's
 // browser ever talking to GitHub before they click one.
 
@@ -13,7 +14,7 @@ const path = require('path');
 const zlib = require('zlib');
 const crypto = require('crypto');
 const ICONS = require('./icons.js');
-const { bucketFrom, signedUrl } = require('./bucket.js');
+const { bucketFrom, bucketOrigin, signedUrl } = require('./bucket.js');
 
 const ROOT = __dirname;
 const RELEASES = 'https://github.com/masteroleary/workflow-remix/releases';
@@ -295,6 +296,26 @@ function directApp({ version, size, sha256 }) {
   const file = `WorkflowRemix-Direct-${version}.apk`;
   return { file, key: 'android/' + file, version, size, sha256 };
 }
+// The tutorial videos, in the storage bucket as well: videos.json holds each one's key there, size and checksum, written by
+// the upload (.dev-local/site-tools/put-videos.js) from the files in assets/. The host's copy of the site has none of them
+// (.railwayignore: the upload was over the host's limit with them), so one that is here, as on this computer, is sent from
+// here, and one that is not, from the bucket. Each key has the file's checksum in it: a new take is a new key.
+function readVideos(list) {
+  const out = {};
+  for (const [name, v] of Object.entries(list && typeof list === 'object' ? list : {})) {
+    if (!/^[a-z0-9-]+\.mp4$/.test(name) || !v || !/^videos\/[a-z0-9-]+-[0-9a-f]{12}\.mp4$/.test(v.key)
+      || !Number.isInteger(v.size) || v.size < 1 || !/^[0-9a-f]{64}$/.test(v.sha256) || !v.key.endsWith('-' + v.sha256.slice(0, 12) + '.mp4')) {
+      throw new Error('videos.json does not hold a key, a size and a checksum for ' + name);
+    }
+    out[name] = { key: v.key, size: v.size, sha256: v.sha256 };
+  }
+  return out;
+}
+// A video's address in the bucket is the same for six hours at a time, and good for twelve, so a browser that kept it plays
+// it from what it kept, and one left open on a page still plays it.
+const VIDEO_STEP = 6 * 3600 * 1000;
+const VIDEO_SECONDS = 12 * 3600;
+
 const renderDirect = (a) => `<ul class="dl-list">
 <li class="dl"><div><p class="dl-os">WorkflowRemix Direct <span class="dl-arch">Version ${esc(a.version)}</span></p>`
   + `<p class="dl-file">${esc(a.file)} · ${fmtSize(a.size)}</p></div>`
@@ -319,6 +340,9 @@ function createSite(opts = {}) {
   const direct = directApp(JSON.parse(fs.readFileSync(path.join(ROOT, 'android-direct.json'), 'utf8')));
   const bucket = bucketFrom(opts.env || process.env);
   if (!bucket) log('[site] no DOWNLOADS_ settings: the Android app cannot be downloaded');
+  const videos = readVideos(JSON.parse(fs.readFileSync(path.join(ROOT, 'videos.json'), 'utf8')));
+  // `videosHere: false`: as on the host, whatever is in assets/ (the tests).
+  const videoHere = (name) => opts.videosHere !== false || !videos[name];
   const routes = new Map();
 
   function entry(body, type, extra) {
@@ -411,12 +435,17 @@ ${side.pager}
   routes.set('/assets/site.css', entry(css, TYPES['.css'], { v: cssV }));
   for (const name of fs.readdirSync(path.join(ROOT, 'assets'))) {
     const type = TYPES[path.extname(name)];
-    if (!type || name === 'site.css') continue;
+    if (!type || name === 'site.css' || !videoHere(name)) continue;
     const e = entry(fs.readFileSync(path.join(ROOT, 'assets', name)), type, { cache: 'public, max-age=86400' });
     routes.set('/assets/' + name, e);
     if (/^(favicon\.(ico|svg)|apple-touch-icon\.png)$/.test(name)) routes.set('/' + name, e);
   }
   routes.set('/assets/' + direct.file, entry('', TYPES['.apk'], { unlisted: true, key: direct.key }));
+  const fromBucket = Object.keys(videos).filter((name) => !routes.has('/assets/' + name));
+  for (const name of fromBucket) routes.set('/assets/' + name, entry('', TYPES['.mp4'], { key: videos[name].key, video: true }));
+  if (fromBucket.length && !bucket) log('[site] no DOWNLOADS_ settings: the tutorial videos cannot be played');
+  // The pages may play a video from the bucket where one is sent on to it.
+  const csp = fromBucket.length && bucket ? CSP.replace("media-src 'self'", "media-src 'self' " + bucketOrigin(bucket)) : CSP;
   // `unlisted: yes` on a page: it answers at its address, and nothing here leads to it.
   const listed = pages.filter((p) => !p.meta.hidden && !p.meta.unlisted).map((p) => p.route).sort();
   routes.set('/robots.txt', entry(`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`, TYPES['.txt']));
@@ -481,17 +510,18 @@ ${side.pager}
   // again from here, and so from a new address.
   function sendOn(req, res, e) {
     res.setHeader('X-Robots-Tag', 'noindex');
-    if (!bucket) return plain(res, 503, 'This download is not available right now. Please try again later.');
+    if (!bucket) return plain(res, 503, e.video ? 'This video is not available right now. Please try again later.' : 'This download is not available right now. Please try again later.');
     res.statusCode = 302;
     res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('Location', signedUrl(bucket, e.key, { method: req.method }));
+    const span = e.video ? { seconds: VIDEO_SECONDS, now: new Date(Math.floor(Date.now() / VIDEO_STEP) * VIDEO_STEP) } : {};
+    res.setHeader('Location', signedUrl(bucket, e.key, { method: req.method, ...span }));
     return res.end();
   }
 
   function handle(req, res) {
     const host = String(req.headers.host || '').toLowerCase();
     const proto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim();
-    res.setHeader('Content-Security-Policy', CSP);
+    res.setHeader('Content-Security-Policy', csp);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader('Referrer-Policy', 'no-referrer');
@@ -590,4 +620,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { createSite, parseFeed, renderPolicy, renderLicence, renderDownloads, directApp, icon };
+module.exports = { createSite, parseFeed, renderPolicy, renderLicence, renderDownloads, directApp, readVideos, icon };

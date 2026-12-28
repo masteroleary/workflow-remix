@@ -8,7 +8,7 @@ const fs = require('fs');
 const http = require('http');
 const path = require('path');
 const zlib = require('zlib');
-const { createSite, parseFeed, renderPolicy, directApp } = require('../server.js');
+const { createSite, parseFeed, renderPolicy, directApp, readVideos } = require('../server.js');
 const { signedUrl } = require('../bucket.js');
 
 const ORIGIN = 'https://workflowremix.com';
@@ -18,9 +18,9 @@ const LINUX = "version: 1.2.3\nfiles:\n  - url: WorkflowRemix-1.2.3.AppImage\n  
 
 const BUCKET = { DOWNLOADS_BUCKET: 'files-x1', DOWNLOADS_ENDPOINT: 'https://bucket.invalid', DOWNLOADS_REGION: 'auto', DOWNLOADS_KEY_ID: 'id', DOWNLOADS_KEY_SECRET: 'not-a-secret' };
 
-async function start(feeds = {}, env = BUCKET) {
+async function start(feeds = {}, env = BUCKET, more = {}) {
   const state = { feeds };
-  const site = createSite({ origin: ORIGIN, env, log: () => {}, fetchFeed: async (file) => (file in state.feeds ? state.feeds[file] : '') });
+  const site = createSite({ origin: ORIGIN, env, ...more, log: () => {}, fetchFeed: async (file) => (file in state.feeds ? state.feeds[file] : '') });
   const server = http.createServer(site.handler);
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
@@ -452,6 +452,57 @@ test('the Android app\'s own page: served with its file, and led to by nothing o
       assert.doesNotMatch(e.buf.toString('utf8'), /android\/direct|WorkflowRemix[- ]Direct|\.apk/i, route);
     }
   } finally { await s.close(); }
+});
+
+// The tutorial videos are in the bucket too (videos.json), and the host's copy of the site has none of them (.railwayignore): the
+// upload was over its limit with them (2026-12-28).
+test('every video here is in the bucket as it is here, and none goes up with the site', () => {
+  const dir = path.join(__dirname, '..', 'assets');
+  const list = readVideos(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'videos.json'), 'utf8')));
+  const here = fs.readdirSync(dir).filter((n) => n.endsWith('.mp4')).sort();
+  assert.deepEqual(Object.keys(list).sort(), here, 'run .dev-local/site-tools/put-videos.js after adding or changing a video');
+  for (const name of here) {
+    const buf = fs.readFileSync(path.join(dir, name));
+    const sum = require('crypto').createHash('sha256').update(buf).digest('hex');
+    assert.deepEqual([list[name].size, list[name].sha256], [buf.length, sum], name + ' changed since it was put in the bucket: run put-videos.js');
+  }
+  assert.match(fs.readFileSync(path.join(__dirname, '..', '.railwayignore'), 'utf8'), /^assets\/\*\.mp4$/m);
+  assert.throws(() => readVideos({ 'a.mp4': { key: 'videos/a-000000000000.mp4', size: 1, sha256: 'f'.repeat(64) } }), /videos\.json/, 'a key not of its checksum');
+});
+
+test('on the host a video is sent on to the bucket, at an address that holds for hours; this computer sends its own', async () => {
+  const s = await start({}, BUCKET, { videosHere: false });
+  const list = readVideos(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'videos.json'), 'utf8')));
+  try {
+    const page = await s.get('/tutorials/keywords');
+    assert.match(page.headers['content-security-policy'], /media-src 'self' https:\/\/files-x1\.bucket\.invalid;/, 'the pages may play it from there');
+    assert.match(page.body.toString('utf8'), /<video src="\/assets\/tutorial-keywords\.mp4"/, 'the page names it as before');
+    assert.equal((await s.get('/assets/tutorial-keywords.jpg')).status, 200, 'its still is sent from here');
+    const one = await s.get('/assets/tutorial-keywords.mp4');
+    const two = await s.get('/assets/tutorial-keywords.mp4', { headers: { range: 'bytes=0-1' } });
+    assert.deepEqual([one.status, one.headers['cache-control'], one.body.length], [302, 'no-store', 0]);
+    const to = new URL(one.headers.location);
+    assert.equal(to.origin + to.pathname, 'https://files-x1.bucket.invalid/' + list['tutorial-keywords.mp4'].key);
+    assert.equal(to.searchParams.get('X-Amz-Expires'), String(12 * 3600));
+    assert.equal(new Date(to.searchParams.get('X-Amz-Date').replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/, '$1-$2-$3T$4:$5:$6Z')).getTime() % (6 * 3600 * 1000), 0, 'signed from the start of its six hours');
+    assert.equal(two.headers.location, one.headers.location, 'the same address each time, so a browser keeps what it fetched');
+    const head = await s.get('/assets/tutorial-keywords.mp4', { method: 'HEAD' });
+    assert.notEqual(head.headers.location, one.headers.location, 'a HEAD signed as one');
+    assert.ok(!one.headers.location.includes('not-a-secret'));
+  } finally { await s.close(); }
+  // Without the bucket's settings it says so; on this computer, the file here.
+  const none = await start({}, {}, { videosHere: false });
+  try {
+    const r = await none.get('/assets/tutorial-keywords.mp4');
+    assert.equal(r.status, 503);
+    assert.match(r.body.toString('utf8'), /video is not available right now/);
+    assert.match((await none.get('/tutorials/keywords')).headers['content-security-policy'], /media-src 'self';/);
+  } finally { await none.close(); }
+  const local = await start();
+  try {
+    assert.equal((await local.get('/assets/tutorial-keywords.mp4')).status, 200);
+    assert.match((await local.get('/tutorials/keywords')).headers['content-security-policy'], /media-src 'self';/, 'nothing from the bucket, so not named');
+  } finally { await local.close(); }
 });
 
 test('without the bucket\'s settings the download says so, and the site still runs', async () => {

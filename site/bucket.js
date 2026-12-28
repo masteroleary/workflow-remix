@@ -17,6 +17,13 @@ function bucketFrom(env) {
   return Object.values(b).every(Boolean) ? b : null;
 }
 
+// Where its files are fetched from, as the signed addresses name it: what the pages' Content-Security-Policy lets a video
+// come from.
+function bucketOrigin(b) {
+  const end = new URL(b.endpoint);
+  return `${end.protocol}//${b.bucket}.${end.host}`;
+}
+
 // `method` is part of what is signed: an address made for GET does not answer a HEAD.
 function signedUrl(b, key, { method = 'GET', seconds = 3600, now = new Date() } = {}) {
   const end = new URL(b.endpoint);
@@ -37,4 +44,4 @@ function signedUrl(b, key, { method = 'GET', seconds = 3600, now = new Date() } 
   return `${end.protocol}//${host}${file}?${query}&X-Amz-Signature=${hmac(signing, text).toString('hex')}`;
 }
 
-module.exports = { bucketFrom, signedUrl };
+module.exports = { bucketFrom, bucketOrigin, signedUrl };

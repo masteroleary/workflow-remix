@@ -1,0 +1,3 @@
+# The tutorial videos are kept in the site's storage bucket (videos.json), and with them the upload was over the host's limit,
+# so they stay on this computer and in the repository, and the host sends each one on to the bucket (server.js).
+assets/*.mp4

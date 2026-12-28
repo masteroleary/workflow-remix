@@ -1,0 +1,82 @@
+{
+  "mcp-bot-project.mp4": {
+    "key": "videos/mcp-bot-project-acf95afdb1b0.mp4",
+    "size": 26984621,
+    "sha256": "acf95afdb1b0c2cb6a05615f8531b54b7cdb848ae81809d920f7502b4f33ac0d"
+  },
+  "studio-bloom.mp4": {
+    "key": "videos/studio-bloom-63796d01787f.mp4",
+    "size": 4686086,
+    "sha256": "63796d01787f7848dfe6fe966a98a3bcd58f39e0176f19b1cebb56ea35f1fd0f"
+  },
+  "tutorial-ai-chat.mp4": {
+    "key": "videos/tutorial-ai-chat-e615e49bd2ed.mp4",
+    "size": 24898473,
+    "sha256": "e615e49bd2edf5eb1b3f89d05ec653d8488dbf1f9c710458c8fffbe97e983e72"
+  },
+  "tutorial-ai-project.mp4": {
+    "key": "videos/tutorial-ai-project-bb0eb38f90ed.mp4",
+    "size": 17450589,
+    "sha256": "bb0eb38f90ed8829651ed0729a1df7d5317d4d29ee5daec482d978a93c650850"
+  },
+  "tutorial-anime-styles.mp4": {
+    "key": "videos/tutorial-anime-styles-3069d16bd50c.mp4",
+    "size": 8284473,
+    "sha256": "3069d16bd50c8c84ad35c4c919784763091a65a80904b11adcae2cc177736203"
+  },
+  "tutorial-character-swap.mp4": {
+    "key": "videos/tutorial-character-swap-7eb40c4f1356.mp4",
+    "size": 12179719,
+    "sha256": "7eb40c4f13563ab37eefd9fb501dffc10e42cca584642bea7630a0570ea1a641"
+  },
+  "tutorial-check-workflow.mp4": {
+    "key": "videos/tutorial-check-workflow-0c80229b6fab.mp4",
+    "size": 5621803,
+    "sha256": "0c80229b6fab64ebb290eb7def3def049ff1671e5ac7c13d6d4484ce7d5cba1f"
+  },
+  "tutorial-collections.mp4": {
+    "key": "videos/tutorial-collections-cd43ed0d4e15.mp4",
+    "size": 11851036,
+    "sha256": "cd43ed0d4e157e0f83bde0a8ad66bdb2d6325a42ec3577d214063c397e69604e"
+  },
+  "tutorial-compare-models.mp4": {
+    "key": "videos/tutorial-compare-models-d90a6fafb2dd.mp4",
+    "size": 5856182,
+    "sha256": "d90a6fafb2dd25e3799dd79232890abbed04481bbdf79d73ad935fc5585a631d"
+  },
+  "tutorial-edit-picture.mp4": {
+    "key": "videos/tutorial-edit-picture-2b825b91fa38.mp4",
+    "size": 5676852,
+    "sha256": "2b825b91fa38901487a13bdf67911e8c8248c85a689f43fc2fe825c9fc6ee33a"
+  },
+  "tutorial-images.mp4": {
+    "key": "videos/tutorial-images-fcdf345ff2fb.mp4",
+    "size": 16455676,
+    "sha256": "fcdf345ff2fbebb63c149bbf74c58024debdc98915417623644c63ffca1c6b41"
+  },
+  "tutorial-keywords.mp4": {
+    "key": "videos/tutorial-keywords-230f18b7fd06.mp4",
+    "size": 14298298,
+    "sha256": "230f18b7fd064c1a092d4320ea3bc01d510b326b226fee4462b5a187286e702f"
+  },
+  "tutorial-loras.mp4": {
+    "key": "videos/tutorial-loras-b25ccaa38ed2.mp4",
+    "size": 12663467,
+    "sha256": "b25ccaa38ed2db2807704453bf9f5d7e033299848dbe73cfc2570870d06f2365"
+  },
+  "tutorial-picture-to-video.mp4": {
+    "key": "videos/tutorial-picture-to-video-ba3fe44860e0.mp4",
+    "size": 21880225,
+    "sha256": "ba3fe44860e0341844392f305e85e3297d3cca835257b4e9aa7d30aaae97a63b"
+  },
+  "tutorial-privacy.mp4": {
+    "key": "videos/tutorial-privacy-dcaa79dc3fb1.mp4",
+    "size": 7813820,
+    "sha256": "dcaa79dc3fb1fcee6d6402be818e6d6c036183e1f03c54556da96e658060d648"
+  },
+  "tutorial-review-as-we-go.mp4": {
+    "key": "videos/tutorial-review-as-we-go-0307c77d42a6.mp4",
+    "size": 26670761,
+    "sha256": "0307c77d42a6932363b9cec6ba0dfb58e9417454e0179e06776a6ef547011d27"
+  }
+}
