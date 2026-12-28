@@ -70,7 +70,7 @@ order: 6
 
 <h2 id="agent">The AI agent</h2>
 <figure class="shot"><div class="shot-bar" aria-hidden="true"><span class="shot-title">{{icon:shuffle-variant}}WorkflowRemix</span><span class="shot-ctl"><i></i><i></i><i></i></span></div><img src="/assets/shot-studio-agent.webp" alt="The AI agent’s panel beside a project page, with its steps and suggestions" width="1920" height="1080" loading="lazy"><figcaption>The agent works beside the page, and the page follows what it changes.</figcaption></figure>
-<p>An agent that runs on <strong>your own computer</strong>, through <a href="https://ollama.com" rel="noopener noreferrer">Ollama</a> or a llama.cpp server, set up in <strong>Settings → Ollama Toolcall Agent</strong>. Nothing you say to it is logged or kept. Press <strong>AI</strong> on a project and it opens as a panel beside the page, and stays open as you move around the app.</p>
+<p>An agent that runs on <strong>your own computer</strong>, through <a href="https://ollama.com" rel="noopener noreferrer">Ollama</a> or a llama.cpp server, set up in <strong>Settings → Agents &amp; Bots → Local Agents</strong>. Nothing you say to it is logged or kept. Press <strong>AI</strong> on a project and it opens as a panel beside the page, and stays open as you move around the app.</p>
 <ul>
 <li><strong>It can do what you can</strong>: write and rework characters, clips and shots, cast your own characters, draw storyboards, pick pictures into frames, set LoRAs at their recommended strengths, and offer renders. Every change comes back as a card with before and after, and <strong>nothing changes until you apply it</strong>.</li>
 <li><strong>It works in steps</strong>: storyboard, clips, images, LoRAs and drafts. <strong>Follow the AI</strong> takes the page to whatever it is changing, and <strong>Don't ask</strong> lets it carry on through the steps by itself, render the finals at the end, and stop when you say.</li>
@@ -78,6 +78,7 @@ order: 6
 <li><strong>It remembers your preferences</strong> for every project, which you can read and edit in its settings.</li>
 <li><strong>It takes turns with ComfyUI</strong> on the graphics card, so a chat never fights a render for memory.</li>
 </ul>
+<p>The same AI is the <a href="/docs/agents">AI Chat</a>, where your characters become agents you can text.</p>
 <p>Models strong at tool use make the best agents. The one we recommend is <a href="https://huggingface.co/llmfan46/Qwen3.6-27B-uncensored-heretic-v2-Native-MTP-Preserved-GGUF" rel="noopener noreferrer">Qwen 3.6 27B (heretic v2, Q4_K_M)</a>, about 18 GB of graphics memory at a 16K context: <code>ollama pull hf.co/llmfan46/Qwen3.6-27B-uncensored-heretic-v2-Native-MTP-Preserved-GGUF:Q4_K_M</code>.</p>
 
 <h2 id="share">Share a project with a friend</h2>

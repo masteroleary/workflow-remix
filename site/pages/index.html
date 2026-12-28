@@ -3,7 +3,27 @@ title: WorkflowRemix: browse, curate and remix your AI-generated media
 description: A private desktop app for the images, video and audio you make with ComfyUI. Open any file, see the workflow inside it, and run it again with a new prompt, seed or model.
 layout: wide
 -->
-<section class="band news" id="bots">
+<section class="band news" id="ai-chat">
+<div class="band-in">
+<p class="eyebrow">New: AI Chat</p>
+<h2>Text your characters</h2>
+<p class="intro">Turn one of your characters into an agent and text them like a friend. They answer in their own words and voice, draw pictures and videos of themselves with the same face every time, and message you on a timer while you are away. The AI runs on your own computer, and the iPhone and Android apps take the chat with you.</p>
+<div class="news-split">
+<div class="demo chat" role="group" aria-label="A chat with Yumi, an agent">
+<p class="demo-head">{{icon:robot-outline}}<span>Yumi</span><span>Chat mode</span></p>
+<div class="chat-msg bot"><span class="chat-who">{{icon:robot-outline}}Yumi</span><p class="bubble">Hello! I am Yumi. Nice to talk with you. (｡⁠•̀⁠ᴗ⁠-⁠)⁠✧ How are you today? 🌸</p></div>
+<div class="chat-msg me"><span class="chat-who">You</span><p class="bubble">Now make a 5 second video from the parasol picture you already made, with your main picture as the second picture, for your face.</p></div>
+<div class="chat-msg bot"><span class="chat-who">{{icon:robot-outline}}Yumi</span><p class="bubble">Started. The parasol picture is the first frame, and my main picture is the reference for my face. It will be in the chat when it finishes. 🌸</p></div>
+<div class="chat-msg bot"><span class="chat-who">{{icon:robot-outline}}Yumi</span><p class="bubble">The video is done and in the chat for you. 🌸</p></div>
+<p class="demo-foot">From the recording beside it, word for word, on a local model.</p>
+</div>
+<figure class="shot"><video src="/assets/tutorial-ai-chat.mp4" poster="/assets/tutorial-ai-chat.jpg" width="1920" height="1080" controls playsinline preload="none"></video><figcaption>Six minutes on the phone app: an agent from a loose brief, her face and looks, pictures and a video of her, and messages on a timer.</figcaption></figure>
+</div>
+<p><a class="btn" href="/docs/agents">{{icon:robot-outline}}AI Chat and agents</a> <a class="btn" href="/tutorials/ai-chat">{{icon:play-circle-outline}}The steps</a></p>
+</div>
+</section>
+
+<section class="band alt" id="bots">
 <div class="band-in">
 <p class="eyebrow">New in version 1.0.144</p>
 <h2>MCP for Bots added!</h2>
@@ -24,7 +44,7 @@ layout: wide
 <section class="band" id="watch">
 <div class="band-in">
 <h2>See it work</h2>
-<p class="intro">Real sessions in the app, recorded as they happened, every picture and video made on the spot. These six are the ones on the app's own Home page.</p>
+<p class="intro">Real sessions in the app, recorded as they happened, every picture and video made on the spot. These six are on the app's own Home page too.</p>
 <ul class="vids">
 <li><video src="/assets/tutorial-keywords.mp4" poster="/assets/tutorial-keywords.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">2:22</span><h3>Make variations with keywords</h3><p>One prompt, many pictures: every combination of the answers you tick.</p><a href="/tutorials/keywords">The steps →</a></div></li>
 <li><video src="/assets/tutorial-compare-models.mp4" poster="/assets/tutorial-compare-models.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:24</span><h3>Compare models side by side</h3><p>One prompt on two models at once, on the same seeds.</p><a href="/tutorials/compare-models">The steps →</a></div></li>
@@ -33,7 +53,7 @@ layout: wide
 <li><video src="/assets/tutorial-images.mp4" poster="/assets/tutorial-images.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:54</span><h3>Give every frame and shot its picture</h3><p>A project's pictures in the order its video meets them, five ways to make each.</p><a href="/tutorials/images">The steps →</a></div></li>
 <li><video src="/assets/tutorial-character-swap.mp4" poster="/assets/tutorial-character-swap.jpg" width="1920" height="1080" controls playsinline preload="none"></video><div class="vid-text"><span class="vid-len">1:42</span><h3>Swap a character into a video</h3><p>Someone from one picture put into another video, its scene, camera and sound kept.</p><a href="/tutorials/character-swap">The steps →</a></div></li>
 </ul>
-<p><a class="btn" href="/tutorials">{{icon:play-circle-outline}}All ten tutorials</a></p>
+<p><a class="btn" href="/tutorials">{{icon:play-circle-outline}}All the tutorials</a></p>
 </div>
 </section>
 
@@ -113,8 +133,8 @@ layout: wide
 <li class="card"><img class="card-shot" src="/assets/card-agent.webp" alt="The AI agent’s panel beside a project page" width="960" height="540" loading="lazy">
 <p class="card-top"><span class="card-ic">{{icon:lightbulb-on-outline}}</span><span class="tag">AI agent</span></p>
 <h3>An AI agent that stays home</h3>
-<p>Runs on your own computer, through Ollama or a llama.cpp server. It writes prompts, builds projects, picks LoRAs and offers renders, beside whatever page you are on, and takes turns with ComfyUI on the graphics card.</p>
-<a href="/docs/studio#agent">The AI agent →</a></li>
+<p>Runs on your own computer, through Ollama or a llama.cpp server. It writes prompts, builds projects, picks LoRAs and offers renders, beside whatever page you are on, and takes turns with ComfyUI on the graphics card. In the AI Chat, your characters become agents you can text.</p>
+<a href="/docs/agents">AI Chat and agents →</a></li>
 <li class="card"><img class="card-shot" src="/assets/card-viewer.webp" alt="The viewer: a picture beside the prompt, model and seed that made it" width="960" height="540" loading="lazy">
 <p class="card-top"><span class="card-ic">{{icon:filmstrip}}</span><span class="tag">Video</span></p>
 <h3>Clips as well as stills</h3>
@@ -122,7 +142,7 @@ layout: wide
 <a href="/docs/browse#viewer">The viewer →</a></li>
 <li class="card"><p class="card-top"><span class="card-ic">{{icon:cellphone-link}}</span><span class="tag">Phone</span></p>
 <h3>From your phone, privately</h3>
-<p>Browse, run and watch jobs over your own Tailscale network. It is never on the public internet, and a phone can use the app without being able to change the computer. The companion app is on the <a href="https://apps.apple.com/app/workflowremix/id6828135104" rel="noopener noreferrer">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.workflowremix.app" rel="noopener noreferrer">Google Play</a>.</p>
+<p>Browse, run and watch jobs, and text your characters, over your own Tailscale network. It is never on the public internet, and a phone can use the app without being able to change the computer. The companion app is on the <a href="https://apps.apple.com/app/workflowremix/id6828135104" rel="noopener noreferrer">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.workflowremix.app" rel="noopener noreferrer">Google Play</a>.</p>
 <a href="/docs/remote-access">From your phone →</a></li>
 </ul>
 </div>

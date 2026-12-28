@@ -1,0 +1,84 @@
+<!--
+title: AI Chat and agents
+description: The AI Chat: an AI on your own computer that knows your whole app. Make agents from your characters, text them in chat mode, have them draw pictures and videos of themselves, and set timers, from your computer or your phone.
+section: docs
+order: 7
+nav: AI Chat and agents
+-->
+<h1>AI Chat and agents</h1>
+<p class="lede">The AI Chat is an AI that runs on your own computer and knows your whole app. Ask it about your pictures, your workflows and your LoRAs, and it makes things for you. Turn one of your characters into an agent and you talk with them instead: they answer in their own words and voice, draw pictures and videos of themselves, and message you on a timer.</p>
+
+<figure class="shot"><video src="/assets/tutorial-ai-chat.mp4" poster="/assets/tutorial-ai-chat.jpg" width="1920" height="1080" controls playsinline preload="none"></video><figcaption>Yumi, a character made into an agent, on the phone app. <a href="/tutorials/ai-chat">The steps</a> are on the tutorial's page.</figcaption></figure>
+
+<h2 id="setup">Set up your local AI</h2>
+<p>Open <strong>Settings → Agents &amp; Bots → Local Agents</strong>. Pick <a href="https://ollama.com" rel="noopener noreferrer">Ollama</a>, which loads the model when it is asked and lets go of it again, or a llama.cpp server you start yourself, then the model, and Save. The same AI works in the AI Chat, in Studio and on the Remix page.</p>
+<ul>
+<li><strong>Models strong at tool use make the best agents.</strong> The one we recommend is in <a href="/docs/studio#agent">Studio's AI agent</a>.</li>
+<li><strong>Let the model think before it answers</strong> is slower and uses more of the model's memory, but it gets more right. What it thought is a row in the chat you can open.</li>
+<li><strong>It takes turns with ComfyUI</strong> on the graphics card, so a chat never fights a render for memory. Run the AI on another computer, by its address, and neither waits for the other.</li>
+<li><strong>It is ready when you are.</strong> Opening AI Chat loads the model straight away, and the Jobs list shows a chat while its model is loaded, with Stop to unload it.</li>
+</ul>
+
+<h2 id="assistant">The assistant</h2>
+<p>Open <strong>Remixer → AI Chat</strong> and start a new chat. The assistant can do most of what you can in the app:</p>
+<ul>
+<li><strong>Find your media</strong>: your newest pictures, a file by its prompt, and how any file was made. What it shows you opens in the viewer or in Remix.</li>
+<li><strong>Make things</strong>: run a workflow, set up a remix with its options and LoRAs, or make several versions at once. Each job's card shows its progress, and its pictures land in the chat.</li>
+<li><strong>Remember what you like</strong>, such as a cinematic look, which model to draw with for which kind of picture, or to pick LoRAs that fit the prompt.</li>
+<li><strong>Do things later, or again and again</strong>, on a <a href="#timers">timer</a>.</li>
+<li><strong>Look back</strong> through your earlier chats when you ask about something you talked about before. Each chat keeps a short summary, and the list of chats has a search box.</li>
+<li><strong>Read its answers aloud</strong>: the speaker is in the chat's <em>⋯</em> menu.</li>
+</ul>
+
+<h2 id="agents">Agents from your characters</h2>
+<p>Any Studio character with <strong>Notes for the AI</strong> is an agent you can talk with. Every AI chat reads their notes, which never go into a prompt or a shared project.</p>
+<ul>
+<li><strong>Design one with the AI.</strong> Press <em>Help me design a new agent</em>, or ask for it. Describe them as loosely as you like: who they are, how they talk, how they look. It asks what it needs to know, then writes their notes for the AI, how they look and sound for each video engine, and their main picture's prompt. It can change an agent you already have the same way.</li>
+<li><strong>Talk with them.</strong> Ask the assistant to hand the chat over, or press and hold the picture at the top of the chat (right-click on a computer) and pick them. Ask for the assistant to take it back. <em>Message</em> on their page starts a chat too.</li>
+<li><strong>Their own memories.</strong> What they are asked to remember is theirs alone, and their page's Agent tab lets you read, add and edit it.</li>
+<li><strong>Their page is a profile</strong>: their picture, their notes as a bio, and tabs for their chats and memories, pictures, looks, details, voice and the projects they appear in.</li>
+<li><strong>They talk with each other.</strong> Ask one to pass something on to another, or to set a timer for them.</li>
+<li><strong>Tag one NSFW</strong> on their page, and safe mode hides them with their chats.</li>
+</ul>
+
+<h2 id="chat-mode">Chat mode</h2>
+<p>In the chat's <em>⋯</em> menu, <strong>Chat mode</strong> turns it into a messenger: your messages, their replies, and the pictures and videos they make, with nothing else around them. <strong>Full view</strong> brings back the rest, such as each job's card and what the AI looked up.</p>
+<ul>
+<li>Several pictures in one reply are laid out as a stack you can flip through. Tap one to bring it to the front, and tap it again to open it.</li>
+<li>Ask for an answer out loud, and they send a voice message in their own voice.</li>
+<li>Double-tap a message or a picture for a ❤️, or press and hold for more. They take your reactions into account in what they make next.</li>
+<li>Swipe a message to delete it, or a chat on the list to delete the chat.</li>
+</ul>
+
+<h2 id="pictures">Pictures and videos of them</h2>
+<p>An agent draws themselves from their own pictures, so it is the same face in every picture and every video.</p>
+<ul>
+<li><strong>Face first, then the main picture.</strong> Ask them to draw their face close-up from words, then their main picture from that face, in the outfit you like.</li>
+<li><strong>Looks are references.</strong> Their face, their main picture and their looks are what the AI draws them from. Ask for a new look, a new outfit, pose or setting, and it joins them. A picture at the gym starts from their gym look, if they have one.</li>
+<li><strong>Pictures with the LoRAs they need.</strong> They draw with the engine and models you chose in Studio's Preferences, and pick another model or LoRA from your list when that one does not suit the picture. One you have tagged NSFW only while safe mode is off. Name a model, and the chat keeps to it until you ask for another.</li>
+<li><strong>Videos in one step.</strong> Ask for a video of them, and they draw its first picture from their own pictures, then make the video from it once it is ready, with a LoRA that suits both halves when there is one. Or ask for a video from a picture already in the chat. With MiniMax H3 Reference, their main picture goes in beside the first picture, for their face and hair.</li>
+</ul>
+
+<h2 id="timers">Timers</h2>
+<p>Ask for something every hour, every weekday at 8, every Monday at 9, on the 1st of each month, or once in 20 minutes, and it is done then, in the same chat, as if you had just asked. The shortest is every 5 minutes, and every timer keeps to your computer's clock.</p>
+<ul>
+<li>A chat shows its timers at the top, each with <strong>Stop</strong>. You can also ask which timers are set, or to cancel one.</li>
+<li>They go off while WorkflowRemix is running on your computer. One that came due while it was closed goes off once when you open it again.</li>
+<li>Their messages show on <em>AI Chat</em> in the sidebar, on a phone's menu button, and as unread on your list of chats.</li>
+</ul>
+
+<h2 id="phone">On your phone</h2>
+<p>The AI Chat works in the <a href="/docs/remote-access">iPhone and Android apps</a> too. They connect to WorkflowRemix on your computer, so the desktop app must be installed and running, and a private connection uses your own Tailscale account. The AI still runs on your computer.</p>
+<ul>
+<li>Leave the phone app while an answer is under way, and it carries on on your computer. It is there when you come back.</li>
+<li>Switch on <strong>Chat notifications on my phone</strong> in Local Agents, and your phone tells you when an answer is in. The notification says only <em>New message</em>, never who answered or what they said. It needs Job notifications on for this computer in the phone app.</li>
+</ul>
+
+<h2 id="private">Private</h2>
+<ul>
+<li><strong>The AI runs where you point it</strong>: your own computer, unless you give it another address.</li>
+<li><strong>Your chats are kept on your computer</strong>, in your data folder, and go nowhere else. <strong>Report Issue</strong>, in the chat's <em>⋯</em> menu, sends only what you tick.</li>
+<li><strong>Backup</strong> takes your chats and memories with the rest, encrypted with your app password, and <strong>secure wipe</strong> lists AI chats and AI memories on their own.</li>
+<li><strong>A shared project never carries</strong> your AI's memories or your notes for the AI.</li>
+</ul>
+<p>A hosted bot such as Grok, Claude or ChatGPT is something else: it runs on its maker's servers, and you let it in through <a href="/docs/getting-started#ai-client">Connect an AI client</a>, with boxes for what it may do. More in <a href="/docs/privacy">Privacy and security</a>.</p>
